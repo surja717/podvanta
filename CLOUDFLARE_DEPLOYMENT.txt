@@ -1,0 +1,19 @@
+PODVANTA — CLOUDFLARE PAGES DEPLOYMENT
+
+This ZIP contains the Vite source project, not a prebuilt dist folder.
+Deploy it using Cloudflare Pages connected to a Git repository:
+
+Framework preset: Vite
+Build command: npm run build
+Build output directory: dist
+Root directory: /
+
+Set these environment variables in Cloudflare Pages:
+VITE_SUPABASE_URL = your Supabase project URL
+VITE_SUPABASE_ANON_KEY = your Supabase anon/public key
+
+Never put the Supabase service_role key in frontend environment variables.
+
+The public/_redirects file enables SPA route fallback for static hosting.
+Do not upload this source ZIP using Direct Upload. Direct Upload expects the
+contents of the generated dist directory, which is created by running npm run build.
