@@ -1,11 +1,25 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from 'react'
 import { type Session, type User } from '@supabase/supabase-js'
 import { supabase, isSupabaseConfigured } from '../lib/supabase'
+
+interface Subscription {
+  status: string
+  trial_ends_at: string | null
+  current_period_end: string | null
+}
 
 interface AuthContextValue {
   user: User | null
   session: Session | null
   loading: boolean
+  subscriptionLoading: boolean
+  hasWorkspaceAccess: boolean
   signIn: (email: string, password: string) => Promise<{ error: string | null }>
   signUp: (email: string, password: string, fullName: string) => Promise<{ error: string | null }>
   signOut: () => Promise<void>
@@ -18,10 +32,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
   const [session, setSession] = useState<Session | null>(null)
   const [loading, setLoading] = useState(true)
+  const [subscriptionLoading, setSubscriptionLoading] = useState(true)
+  const [subscription, setSubscription] = useState<Subscription | null>(null)
 
   useEffect(() => {
     if (!isSupabaseConfigured) {
       setLoading(false)
+      setSubscriptionLoading(false)
       return
     }
 
@@ -32,20 +49,72 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })
 
     const {
-      data: { subscription },
+      data: { subscription: authSubscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session)
       setUser(session?.user ?? null)
       setLoading(false)
     })
 
-    return () => subscription.unsubscribe()
+    return () => authSubscription.unsubscribe()
   }, [])
+
+  useEffect(() => {
+    let cancelled = false
+
+    async function loadSubscription() {
+      if (!user) {
+        setSubscription(null)
+        setSubscriptionLoading(false)
+        return
+      }
+
+      setSubscriptionLoading(true)
+
+      const { data, error } = await supabase
+        .from('subscriptions')
+        .select('status, trial_ends_at, current_period_end')
+        .eq('user_id', user.id)
+        .maybeSingle()
+
+      if (cancelled) return
+
+      if (error) {
+        console.error('Failed to load subscription:', error.message)
+        setSubscription(null)
+      } else {
+        setSubscription(data)
+      }
+
+      setSubscriptionLoading(false)
+    }
+
+    loadSubscription()
+
+    return () => {
+      cancelled = true
+    }
+  }, [user?.id])
+
+  const now = Date.now()
+
+  const trialIsValid =
+    subscription?.status === 'trialing' &&
+    !!subscription.trial_ends_at &&
+    new Date(subscription.trial_ends_at).getTime() > now
+
+  const paidIsValid =
+    subscription?.status === 'active' &&
+    !!subscription.current_period_end &&
+    new Date(subscription.current_period_end).getTime() > now
+
+  const hasWorkspaceAccess = trialIsValid || paidIsValid
 
   const signIn = async (email: string, password: string) => {
     if (!isSupabaseConfigured) {
       return { error: 'Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to .env.' }
     }
+
     const { error } = await supabase.auth.signInWithPassword({ email, password })
     return { error: error ? error.message : null }
   }
@@ -54,6 +123,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!isSupabaseConfigured) {
       return { error: 'Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to .env.' }
     }
+
     const { error } = await supabase.auth.signUp({
       email,
       password,
@@ -62,6 +132,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         emailRedirectTo: `${window.location.origin}/dashboard`,
       },
     })
+
     return { error: error ? error.message : null }
   }
 
@@ -74,14 +145,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!isSupabaseConfigured) {
       return { error: 'Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to .env.' }
     }
+
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/auth/signin`,
     })
+
     return { error: error ? error.message : null }
   }
 
   return (
-    <AuthContext.Provider value={{ user, session, loading, signIn, signUp, signOut, resetPassword }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        session,
+        loading,
+        subscriptionLoading,
+        hasWorkspaceAccess,
+        signIn,
+        signUp,
+        signOut,
+        resetPassword,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   )
@@ -89,6 +174,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export function useAuth() {
   const ctx = useContext(AuthContext)
-  if (!ctx) throw new Error('useAuth must be used within an AuthProvider')
+
+  if (!ctx) {
+    throw new Error('useAuth must be used within an AuthProvider')
+  }
+
   return ctx
 }
