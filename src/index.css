@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+
+  --color-podly-bg: #F6FBF7;
+  --color-podly-surface: #FFFFFF;
+  --color-podly-mint: #EBF9EE;
+  --color-podly-mint-soft: #DCFCE7;
+  --color-podly-green: #15803D;
+  --color-podly-green-hover: #166534;
+  --color-podly-green-bright: #22C55E;
+  --color-podly-border: #E2EFE6;
+  --color-podly-ink: #111827;
+  --color-podly-muted: #4B5563;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-podly-bg);
+    color: var(--color-podly-ink);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
