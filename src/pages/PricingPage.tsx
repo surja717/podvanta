@@ -3,10 +3,12 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { initializePaddle, type Paddle } from '@paddle/paddle-js'
 import { Check, X } from 'lucide-react'
+
 import { Navbar } from '../components/Navbar'
 import { Card } from '../components/ui/Card'
 import { Button } from '../components/ui/Button'
 import { Badge } from '../components/ui/Badge'
+import { supabase } from '../lib/supabase'
 
 const comparison = [
   { feature: 'Podcast profiles', free: '1 profile', pro: '1+ profiles' },
@@ -26,7 +28,9 @@ function getPaddle() {
     const token = import.meta.env.VITE_PADDLE_CLIENT_TOKEN
 
     if (!token) {
-      throw new Error('Paddle client token is missing. Check your Vercel environment variables.')
+      throw new Error(
+        'Paddle client token is missing. Check your Vercel environment variables.',
+      )
     }
 
     paddlePromise = initializePaddle({
@@ -57,7 +61,11 @@ export function PricingPage() {
       })
       .catch((err: unknown) => {
         if (active) {
-          setError(err instanceof Error ? err.message : 'Could not initialize Paddle.')
+          setError(
+            err instanceof Error
+              ? err.message
+              : 'Could not initialize Paddle.',
+          )
         }
       })
 
@@ -69,24 +77,42 @@ export function PricingPage() {
   async function openCheckout(plan: 'monthly' | 'yearly') {
     setError('')
 
-    const priceId = plan === 'monthly' ? monthlyPriceId : yearlyPriceId
+    const priceId =
+      plan === 'monthly' ? monthlyPriceId : yearlyPriceId
 
     if (!priceId) {
-      setError('The selected Paddle price ID is missing. Check your Vercel environment variables.')
+      setError(
+        'The selected Paddle price ID is missing. Check your Vercel environment variables.',
+      )
       return
     }
 
     setLoadingPlan(plan)
 
     try {
+      // Verify the currently authenticated Supabase user.
+      const {
+        data: { user },
+        error: authError,
+      } = await supabase.auth.getUser()
+
+      if (authError || !user) {
+        throw new Error('Please sign in before subscribing.')
+      }
+
       const instance = paddle ?? await getPaddle()
 
       if (!instance) {
-        throw new Error('Paddle could not initialize. Please refresh and try again.')
+        throw new Error(
+          'Paddle could not initialize. Please refresh and try again.',
+        )
       }
 
       setPaddle(instance)
 
+      // Pass the authenticated user ID to Paddle.
+      // The webhook must still verify the Paddle signature
+      // before updating the subscription.
       instance.Checkout.open({
         items: [
           {
@@ -94,6 +120,14 @@ export function PricingPage() {
             quantity: 1,
           },
         ],
+        customData: {
+          user_id: user.id,
+        },
+        customer: user.email
+          ? {
+              email: user.email,
+            }
+          : undefined,
         settings: {
           displayMode: 'overlay',
           theme: 'light',
@@ -101,7 +135,11 @@ export function PricingPage() {
         },
       })
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to open checkout.')
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to open checkout.',
+      )
     } finally {
       setLoadingPlan(null)
     }
@@ -116,6 +154,7 @@ export function PricingPage() {
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-[#111827]">
             Simple, Transparent Pricing
           </h1>
+
           <p className="text-[#4B5563] mt-3 text-base sm:text-lg">
             Get full access for five days. No payment details required.
             Continue with Pro when your trial ends.
@@ -138,11 +177,13 @@ export function PricingPage() {
         )}
 
         <div className="grid md:grid-cols-3 gap-6 mb-16">
+          {/* Five-day trial */}
           <Card className="p-7 flex flex-col justify-between">
             <div>
               <h2 className="font-display text-xl font-bold text-[#111827]">
                 5-Day Free Trial
               </h2>
+
               <p className="text-sm text-[#4B5563] mt-1">
                 Full access, zero commitment
               </p>
@@ -159,10 +200,12 @@ export function PricingPage() {
                   <Check className="w-4 h-4 text-[#15803D]" />
                   No payment details required
                 </li>
+
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-[#15803D]" />
                   Full product access during the trial
                 </li>
+
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-[#15803D]" />
                   Trial ends automatically after five days
@@ -177,6 +220,7 @@ export function PricingPage() {
             </Link>
           </Card>
 
+          {/* Monthly plan */}
           <Card className="p-7 flex flex-col justify-between border-2 border-[#22C55E] relative">
             <Badge variant="pro" className="absolute -top-3 right-6">
               Most Popular
@@ -186,6 +230,7 @@ export function PricingPage() {
               <h2 className="font-display text-xl font-bold text-[#111827]">
                 Pro Monthly
               </h2>
+
               <p className="text-sm text-[#4B5563] mt-1">
                 For serious podcasters
               </p>
@@ -219,10 +264,13 @@ export function PricingPage() {
               disabled={!paddle || loadingPlan !== null}
               onClick={() => openCheckout('monthly')}
             >
-              {loadingPlan === 'monthly' ? 'Opening Checkout...' : 'Subscribe Monthly'}
+              {loadingPlan === 'monthly'
+                ? 'Opening Checkout...'
+                : 'Subscribe Monthly'}
             </Button>
           </Card>
 
+          {/* Yearly plan */}
           <Card className="p-7 flex flex-col justify-between relative">
             <Badge variant="confirmed" className="absolute -top-3 right-6">
               Best Value
@@ -232,6 +280,7 @@ export function PricingPage() {
               <h2 className="font-display text-xl font-bold text-[#111827]">
                 Pro Yearly
               </h2>
+
               <p className="text-sm text-[#4B5563] mt-1">
                 Annual billing · Best value
               </p>
@@ -263,11 +312,14 @@ export function PricingPage() {
               disabled={!paddle || loadingPlan !== null}
               onClick={() => openCheckout('yearly')}
             >
-              {loadingPlan === 'yearly' ? 'Opening Checkout...' : 'Choose Yearly'}
+              {loadingPlan === 'yearly'
+                ? 'Opening Checkout...'
+                : 'Choose Yearly'}
             </Button>
           </Card>
         </div>
 
+        {/* Comparison table */}
         <Card className="overflow-hidden">
           <div className="p-6 border-b border-[#E2EFE6]">
             <h3 className="font-display text-xl font-bold text-[#111827]">
