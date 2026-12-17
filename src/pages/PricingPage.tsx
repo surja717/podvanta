@@ -1,4 +1,4 @@
-
+```tsx
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { initializePaddle, type Paddle } from '@paddle/paddle-js'
@@ -34,7 +34,7 @@ function getPaddle() {
     }
 
     paddlePromise = initializePaddle({
-      environment: 'sandbox',
+      environment: 'production',
       token,
     })
   }
@@ -90,7 +90,6 @@ export function PricingPage() {
     setLoadingPlan(plan)
 
     try {
-      // Verify the currently authenticated Supabase user.
       const {
         data: { user },
         error: authError,
@@ -110,9 +109,6 @@ export function PricingPage() {
 
       setPaddle(instance)
 
-      // Pass the authenticated user ID to Paddle.
-      // The webhook must still verify the Paddle signature
-      // before updating the subscription.
       instance.Checkout.open({
         items: [
           {
@@ -177,7 +173,6 @@ export function PricingPage() {
         )}
 
         <div className="grid md:grid-cols-3 gap-6 mb-16">
-          {/* Five-day trial */}
           <Card className="p-7 flex flex-col justify-between">
             <div>
               <h2 className="font-display text-xl font-bold text-[#111827]">
@@ -200,12 +195,10 @@ export function PricingPage() {
                   <Check className="w-4 h-4 text-[#15803D]" />
                   No payment details required
                 </li>
-
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-[#15803D]" />
                   Full product access during the trial
                 </li>
-
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-[#15803D]" />
                   Trial ends automatically after five days
@@ -220,7 +213,6 @@ export function PricingPage() {
             </Link>
           </Card>
 
-          {/* Monthly plan */}
           <Card className="p-7 flex flex-col justify-between border-2 border-[#22C55E] relative">
             <Badge variant="pro" className="absolute -top-3 right-6">
               Most Popular
@@ -270,7 +262,6 @@ export function PricingPage() {
             </Button>
           </Card>
 
-          {/* Yearly plan */}
           <Card className="p-7 flex flex-col justify-between relative">
             <Badge variant="confirmed" className="absolute -top-3 right-6">
               Best Value
@@ -319,7 +310,6 @@ export function PricingPage() {
           </Card>
         </div>
 
-        {/* Comparison table */}
         <Card className="overflow-hidden">
           <div className="p-6 border-b border-[#E2EFE6]">
             <h3 className="font-display text-xl font-bold text-[#111827]">
@@ -377,3 +367,4 @@ export function PricingPage() {
     </div>
   )
 }
+```
