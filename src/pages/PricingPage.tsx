@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { initializePaddle, type Paddle } from '@paddle/paddle-js'
@@ -25,6 +26,7 @@ let paddlePromise: Promise<Paddle | undefined> | null = null
 function getPaddle() {
   if (!paddlePromise) {
     const token = import.meta.env.VITE_PADDLE_CLIENT_TOKEN
+    const paddleEnvironment = import.meta.env.VITE_PADDLE_ENV
 
     if (!token) {
       throw new Error(
@@ -32,8 +34,11 @@ function getPaddle() {
       )
     }
 
+    const environment =
+      paddleEnvironment === 'sandbox' ? 'sandbox' : 'production'
+
     paddlePromise = initializePaddle({
-      environment: 'production',
+      environment,
       token,
     })
   }
