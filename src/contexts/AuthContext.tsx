@@ -10,6 +10,7 @@ import { supabase, isSupabaseConfigured } from '../lib/supabase'
 
 interface Subscription {
   status: string
+  environment?: string
   trial_ends_at: string | null
   current_period_end: string | null
 }
@@ -73,7 +74,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       const { data, error } = await supabase
         .from('subscriptions')
-        .select('status, trial_ends_at, current_period_end')
+        .select('status, environment, trial_ends_at, current_period_end')
         .eq('user_id', user.id)
         .maybeSingle()
 
@@ -97,14 +98,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [user?.id])
 
   const now = Date.now()
+  const appPaddleEnv =
+    import.meta.env.VITE_PADDLE_ENV === 'sandbox' ? 'sandbox' : 'production'
 
   const trialIsValid =
     subscription?.status === 'trialing' &&
     !!subscription.trial_ends_at &&
     new Date(subscription.trial_ends_at).getTime() > now
 
+  const envMatches =
+    !subscription?.environment ||
+    appPaddleEnv === 'sandbox' ||
+    subscription.environment === 'production'
+
   const paidIsValid =
-    subscription?.status === 'active' &&
+    envMatches &&
+    (subscription?.status === 'active' || subscription?.status === 'canceled') &&
     !!subscription.current_period_end &&
     new Date(subscription.current_period_end).getTime() > now
 

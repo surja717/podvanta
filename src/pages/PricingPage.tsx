@@ -23,7 +23,7 @@ const comparison = [
 
 let paddlePromise: Promise<Paddle | undefined> | null = null
 
-function getPaddle() {
+async function getPaddle() {
   if (!paddlePromise) {
     const token = import.meta.env.VITE_PADDLE_CLIENT_TOKEN
     const paddleEnvironment = import.meta.env.VITE_PADDLE_ENV
@@ -53,6 +53,17 @@ export function PricingPage() {
 
   const monthlyPriceId = import.meta.env.VITE_PADDLE_MONTHLY_PRICE_ID
   const yearlyPriceId = import.meta.env.VITE_PADDLE_YEARLY_PRICE_ID
+  const paddleEnv =
+    import.meta.env.VITE_PADDLE_ENV === 'sandbox' ? 'sandbox' : 'production'
+
+  const SANDBOX_PRICE_IDS = new Set([
+    'pri_01m9ng9b8mbk4p2ptdz02b06kn',
+    'pri_01m9ngc1hmrp0x53h3cc012trv',
+  ])
+  const LIVE_PRICE_IDS = new Set([
+    'pri_01ma1easr6pexvpxpt7q0w6d7v',
+    'pri_01ma1ef2kskzw4b8v2xfgy1be9',
+  ])
 
   useEffect(() => {
     let active = true
@@ -88,6 +99,16 @@ export function PricingPage() {
       setError(
         'The selected Paddle price ID is missing. Check your Vercel environment variables.',
       )
+      return
+    }
+
+    if (paddleEnv === 'production' && SANDBOX_PRICE_IDS.has(priceId)) {
+      setError('Configuration error: Sandbox price ID cannot be used in Production.')
+      return
+    }
+
+    if (paddleEnv === 'sandbox' && LIVE_PRICE_IDS.has(priceId)) {
+      setError('Configuration error: Live price ID cannot be used in Sandbox.')
       return
     }
 
