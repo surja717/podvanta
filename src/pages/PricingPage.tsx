@@ -23,7 +23,7 @@ const comparison = [
 
 let paddlePromise: Promise<Paddle | undefined> | null = null
 
-function getPaddle() {
+async function getPaddle() {
   if (!paddlePromise) {
     const token = import.meta.env.VITE_PADDLE_CLIENT_TOKEN
     const paddleEnvironment = import.meta.env.VITE_PADDLE_ENV
