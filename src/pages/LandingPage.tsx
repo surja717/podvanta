@@ -1,16 +1,20 @@
-
 import { Link } from 'react-router-dom'
 import {
-  Play,
   ArrowRight,
   CalendarCheck,
   Clock,
-  Mail,
   Sparkles,
   Check,
   Mic,
   Globe,
   ShieldCheck,
+  Users,
+  Briefcase,
+  Video,
+  GraduationCap,
+  Building2,
+  UserCheck,
+  Sliders,
 } from 'lucide-react'
 import { Navbar } from '../components/Navbar'
 import { PandaMascot } from '../components/PandaMascot'
@@ -21,76 +25,109 @@ import { Badge } from '../components/ui/Badge'
 const features = [
   {
     icon: CalendarCheck,
-    title: 'Podcast-First Booking Pages',
+    title: 'Personal Booking Pages',
     description:
-      'Share one clean link with your podcast bio, social links, and episode stats — no generic calendar clutter.',
+      'Share one clean booking link with your bio, social links, and session details — ready for clients, guests, and collaborators.',
   },
   {
     icon: Globe,
-    title: 'Automatic Timezone Magic',
+    title: 'Automatic Timezone Conversion',
     description:
-      'Guests see slots in their local timezone while you stay anchored to yours. Zero back-and-forth emails.',
+      'Invitees see available slots in their local timezone while you stay anchored to yours. Zero back-and-forth emails.',
   },
   {
     icon: Clock,
-    title: 'Smart Buffers & Notice',
+    title: 'Flexible Availability Management',
     description:
-      'Set recording durations, prep buffers between interviews, and minimum booking notice automatically.',
-  },
-  {
-    icon: Mail,
-    title: 'Instant Confirmations',
-    description:
-      'Guests receive polished confirmation emails with your recording instructions the moment they book.',
-  },
-  {
-    icon: Mic,
-    title: 'Guest Topic & Bio Intake',
-    description:
-      'Collect episode topics, short intros, websites, and custom pre-interview questions upfront.',
+      'Set weekly hours, multiple intervals per day, session durations, buffer times, and minimum booking notice.',
   },
   {
     icon: ShieldCheck,
-    title: 'Host Approval Control',
+    title: 'Booking Approval Controls',
     description:
-      'Review incoming guest requests and approve or decline with one click from your dashboard.',
+      'Review incoming booking requests and approve or cancel them with one click from your host dashboard.',
+  },
+  {
+    icon: Users,
+    title: 'Guest & Client Information',
+    description:
+      'Collect meeting topics, short introductions, websites, and custom pre-session questions upfront.',
+  },
+  {
+    icon: Sliders,
+    title: 'Profile Customisation',
+    description:
+      'Personalize your public booking page with your profile photo, custom URL slug, and booking instructions.',
+  },
+]
+
+const audiences = [
+  {
+    icon: Mic,
+    title: 'Podcast Hosts',
+    description: 'Book podcast guests and interviews without endless email threads.',
+  },
+  {
+    icon: Video,
+    title: 'Content Creators',
+    description: 'Manage brand collaborations, creator chats, and media meetings.',
+  },
+  {
+    icon: Briefcase,
+    title: 'Freelancers',
+    description: 'Schedule client discovery calls and project check-ins effortlessly.',
+  },
+  {
+    icon: UserCheck,
+    title: 'Consultants',
+    description: 'Organize strategy consultations with clear intake questions.',
+  },
+  {
+    icon: GraduationCap,
+    title: 'Coaches & Tutors',
+    description: 'Let students and coaching clients book 1-on-1 sessions in their timezone.',
+  },
+  {
+    icon: Building2,
+    title: 'Small Businesses',
+    description: 'Streamline client appointments with automated availability rules.',
   },
 ]
 
 const steps = [
   {
     step: '01',
-    title: 'Create your podcast page',
-    description: 'Add your show name, bio, social links, and custom Podvanta URL in under 2 minutes.',
+    title: 'Create your booking page',
+    description: 'Add your name, bio, social links, and custom Podvanta URL in under 2 minutes.',
   },
   {
     step: '02',
-    title: 'Set your recording hours',
-    description: 'Pick your available weekdays, time slots, episode duration, and buffer time.',
+    title: 'Set your availability',
+    description: 'Pick your available weekdays, time intervals, session duration, and buffer time.',
   },
   {
     step: '03',
-    title: 'Share & record',
-    description: 'Guests pick a slot, submit their topic, and get an instant confirmation.',
+    title: 'Share your link & connect',
+    description: 'Clients, guests, and collaborators pick a slot, submit their details, and book.',
   },
 ]
 
 const faqs = [
   {
-    q: 'Do my podcast guests need to create an account?',
-    a: 'No! Guests simply open your public Podvanta link, pick a date and time, fill in their details, and confirm.',
+    q: 'Do my guests or clients need to create an account?',
+    a: 'No! Anyone can open your public Podvanta link, pick a date and time, fill in their details, and book without signing up.',
   },
   {
     q: 'How does the 5-Day Free Trial work?',
     a: 'Start with full product access for 5 days — $0 and no payment details required. The trial ends automatically after five days.',
   },
   {
-    q: 'Can I approve guests before they are confirmed?',
+    q: 'Can I approve bookings before they are confirmed?',
     a: 'Yes, you can enable booking approval so new requests land in Pending until you approve them.',
   },
   {
-    q: 'What happens when a guest is in a different timezone?',
-    a: 'Podvanta stores all times in UTC and automatically converts available slots to your guest’s selected timezone.',
+    q: 'What happens when an invitee is in a different timezone?',
+    a: 'Podvanta stores all times in UTC and automatically converts available slots to your invitee’s selected timezone.',
   },
 ]
 
@@ -106,32 +143,30 @@ export function LandingPage() {
             <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DCFCE7] text-[#15803D] text-xs font-semibold">
                 <Sparkles className="w-3.5 h-3.5" />
-                Built for Podcast Hosts & Creators
+                Online Booking & Appointment Scheduling
               </div>
 
               <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-[#111827] leading-[1.1]">
-                The Podcast{' '}
-                <span className="text-[#15803D]">Guest Booking</span>{' '}
-                Platform.
+                Your Time.{' '}
+                <span className="text-[#15803D]">Your Bookings.</span>{' '}
+                One Platform.
               </h1>
 
               <p className="text-base sm:text-lg text-[#4B5563] max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                <span className="font-semibold text-[#15803D]">Book better. Connect smarter.</span>{' '}
-                Let podcasters easily receive and manage guest bookings — beautifully.
-                Share your public booking page, collect guest topics, and never double-book again.
+                Make scheduling effortless. Create your booking page, share one link, and let
+                clients, guests, and collaborators book time with you.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
                 <Link to="/auth/signup" className="w-full sm:w-auto">
                   <Button size="lg" className="w-full sm:w-auto px-7">
-                    Start for Free
+                    Get Started Free
                     <ArrowRight className="w-4 h-4" />
                   </Button>
                 </Link>
-                <a href="#how-it-works" className="w-full sm:w-auto">
+                <a href="#features" className="w-full sm:w-auto">
                   <Button variant="outline" size="lg" className="w-full sm:w-auto px-6">
-                    <Play className="w-4 h-4 text-[#15803D]" />
-                    See How It Works
+                    Explore Features
                   </Button>
                 </a>
               </div>
@@ -148,7 +183,7 @@ export function LandingPage() {
                     </div>
                   ))}
                 </div>
-                <span>Trusted by 1,000+ podcasters worldwide</span>
+                <span>Built for podcast hosts, creators, freelancers & teams</span>
               </div>
             </div>
 
@@ -185,7 +220,7 @@ export function LandingPage() {
             </div>
             <Link to="/dashboard">
               <Button variant="secondary" size="sm">
-                Explore Host Dashboard →
+                Explore Dashboard →
               </Button>
             </Link>
           </div>
@@ -196,14 +231,14 @@ export function LandingPage() {
               <p className="text-xs text-[#15803D] mt-1">10 confirmed · 2 pending</p>
             </div>
             <div className="rounded-xl bg-[#F6FBF7] border border-[#E2EFE6] p-4">
-              <p className="text-xs font-medium text-[#4B5563]">Next Recording</p>
+              <p className="text-xs font-medium text-[#4B5563]">Next Session</p>
               <p className="font-display text-base font-bold text-[#111827] mt-1">Riya Sharma</p>
               <p className="text-xs text-[#4B5563] mt-1">Dec 15, 2026 · 7:30 PM IST</p>
             </div>
             <div className="rounded-xl bg-[#F6FBF7] border border-[#E2EFE6] p-4">
-              <p className="text-xs font-medium text-[#4B5563]">Episode Topic</p>
+              <p className="text-xs font-medium text-[#4B5563]">Meeting Topic</p>
               <p className="font-display text-base font-bold text-[#111827] mt-1">AI in Education</p>
-              <p className="text-xs text-[#15803D] mt-1">Confirmation email sent ✓</p>
+              <p className="text-xs text-[#15803D] mt-1">Approved & scheduled ✓</p>
             </div>
           </div>
         </Card>
@@ -213,10 +248,10 @@ export function LandingPage() {
       <section id="features" className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#111827]">
-            Designed specifically for podcasters
+            Scheduling built for modern work
           </h2>
           <p className="text-[#4B5563] mt-3">
-            Not a generic meeting scheduler. Every screen is tailored for guest interviews.
+            Everything you need to share your availability, collect details, and manage bookings.
           </p>
         </div>
 
@@ -236,14 +271,42 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* Target Audience Section */}
+      <section className="py-16 bg-white border-y border-[#E2EFE6]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#111827]">
+              Made for everyone who books time
+            </h2>
+            <p className="text-[#4B5563] mt-3">
+              From podcast guest booking to client consultations, Podvanta adapts to your workflow.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {audiences.map((a) => {
+              const Icon = a.icon
+              return (
+                <Card key={a.title} className="p-6 bg-[#F6FBF7]/60">
+                  <div className="w-10 h-10 rounded-xl bg-[#DCFCE7] text-[#15803D] flex items-center justify-center mb-3.5">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-[#111827]">{a.title}</h3>
+                  <p className="text-sm text-[#4B5563] mt-1.5 leading-relaxed">{a.description}</p>
+                </Card>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* How It Works */}
-      <section id="how-it-works" className="py-16 bg-[#EBF9EE]/70 border-y border-[#E2EFE6]">
+      <section id="how-it-works" className="py-16 bg-[#EBF9EE]/70 border-b border-[#E2EFE6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#111827]">
               How Podvanta works
             </h2>
-            <p className="text-[#4B5563] mt-3">Go from signup to your first booked guest in minutes.</p>
+            <p className="text-[#4B5563] mt-3">Go from signup to your first confirmed booking in minutes.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {steps.map((s) => (
@@ -265,7 +328,7 @@ export function LandingPage() {
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#111827]">
             Simple, Transparent Pricing
           </h2>
-          <p className="text-[#4B5563] mt-3">Start free. Upgrade when your show grows.</p>
+          <p className="text-[#4B5563] mt-3">Start with a 5-day free trial. Upgrade when you’re ready.</p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
@@ -292,7 +355,7 @@ export function LandingPage() {
             <Badge variant="pro" className="absolute -top-3 right-6">Most Popular</Badge>
             <div>
               <h3 className="font-display text-xl font-bold text-[#111827]">Pro Monthly</h3>
-              <p className="text-sm text-[#4B5563] mt-1">For active podcasters</p>
+              <p className="text-sm text-[#4B5563] mt-1">For active hosts & professionals</p>
               <div className="mt-5 flex items-baseline gap-1">
                 <span className="font-display text-4xl font-extrabold text-[#111827]">$4.99</span>
                 <span className="text-sm text-[#4B5563]">/month</span>
@@ -300,8 +363,8 @@ export function LandingPage() {
               <ul className="mt-6 space-y-3 text-sm text-[#4B5563]">
                 <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#15803D]" /> Unlimited bookings</li>
                 <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#15803D]" /> Custom branding</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#15803D]" /> Advanced guest forms</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#15803D]" /> Booking approval & reminders</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#15803D]" /> Advanced intake forms</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#15803D]" /> Booking approval controls</li>
               </ul>
             </div>
             <Link to="/pricing" className="mt-8 block">
@@ -357,16 +420,13 @@ export function LandingPage() {
             <span className="font-display font-bold text-[#111827]">Podvanta</span>
             <span className="text-xs text-[#4B5563] ml-2">© 2026 Podvanta · Book better. Connect smarter.</span>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-5 text-sm text-[#4B5563]">
+          <div className="flex items-center gap-6 text-sm text-[#4B5563]">
             <Link to="/pricing" className="hover:text-[#15803D]">Pricing</Link>
+            <Link to="/book/founder-stories" className="hover:text-[#15803D]">Demo Page</Link>
             <Link to="/auth/signin" className="hover:text-[#15803D]">Sign In</Link>
-            <a href="/terms.html" className="hover:text-[#15803D]">Terms of Service</a>
-            <a href="/privacy.html" className="hover:text-[#15803D]">Privacy Policy</a>
-            <a href="/refund.html" className="hover:text-[#15803D]">Refund Policy</a>
           </div>
         </div>
       </footer>
     </div>
   )
 }
-

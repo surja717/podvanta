@@ -77,13 +77,13 @@ export function AuthPage({ mode }: AuthPageProps) {
           {mode === 'signin' && (
             <>
               <h1 className="font-display text-2xl font-extrabold text-[#111827]">Welcome back</h1>
-              <p className="text-sm text-[#4B5563] mt-1">Sign in to manage your podcast bookings</p>
+              <p className="text-sm text-[#4B5563] mt-1">Sign in to manage your bookings and schedule</p>
             </>
           )}
           {mode === 'signup' && (
             <>
               <h1 className="font-display text-2xl font-extrabold text-[#111827]">Create your account</h1>
-              <p className="text-sm text-[#4B5563] mt-1">Start booking podcast guests in minutes</p>
+              <p className="text-sm text-[#4B5563] mt-1">Start accepting bookings in minutes</p>
             </>
           )}
           {mode === 'forgot' && (

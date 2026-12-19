@@ -205,7 +205,7 @@ export function AvailabilityPage() {
               Set Your Availability
             </h1>
             <p className="text-sm text-[#4B5563] mt-1">
-              Add one or more recording intervals for each weekday.
+              Add one or more booking intervals for each weekday.
             </p>
           </div>
           {podcastId && (

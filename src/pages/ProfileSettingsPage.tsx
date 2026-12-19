@@ -226,10 +226,10 @@ export function ProfileSettingsPage() {
       <div className="max-w-3xl space-y-6">
         <div>
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111827]">
-            Your Podcast Profile
+            Your Booking Profile
           </h1>
           <p className="text-sm text-[#4B5563] mt-1">
-            Customize how your public booking page looks to guests.
+            Customize how your public booking page looks to clients, guests, and collaborators.
           </p>
         </div>
 

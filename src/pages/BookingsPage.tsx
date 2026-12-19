@@ -128,7 +128,7 @@ export function BookingsPage() {
             Bookings
           </h1>
           <p className="text-sm text-[#4B5563] mt-1">
-            Review guest details, confirm pending requests, or cancel scheduled interviews.
+            Review invitee details, confirm pending requests, or cancel scheduled sessions.
           </p>
         </div>
 

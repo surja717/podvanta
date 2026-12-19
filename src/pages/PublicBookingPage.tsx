@@ -321,7 +321,7 @@ export function PublicBookingPage() {
         <Card className="p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
-              <h2 className="font-display text-xl font-bold text-[#111827]">Book a Guest Spot</h2>
+              <h2 className="font-display text-xl font-bold text-[#111827]">Book a Session</h2>
               <p className="text-sm text-[#4B5563]">Pick a date and time that works for you.</p>
             </div>
 

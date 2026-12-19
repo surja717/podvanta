@@ -116,7 +116,7 @@ export function DashboardPage() {
             <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111827]">
               Welcome back{hostName ? `, ${hostName}` : ''}! 👋
             </h1>
-            <p className="text-sm text-[#4B5563] mt-1">Here’s your podcast at a glance.</p>
+            <p className="text-sm text-[#4B5563] mt-1">Here’s your booking workspace at a glance.</p>
           </div>
 
           {podcastSlug ? (
@@ -134,7 +134,7 @@ export function DashboardPage() {
             </div>
           ) : (
             <Link to="/dashboard/profile">
-              <Button size="sm">Create Your Podcast Profile</Button>
+              <Button size="sm">Create Your Booking Page</Button>
             </Link>
           )}
         </div>
