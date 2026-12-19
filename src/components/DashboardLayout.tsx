@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard,
@@ -18,6 +18,7 @@ import {
 import { PandaMascot } from './PandaMascot'
 import { cn } from '../lib/utils'
 import { useAuth } from '../contexts/AuthContext'
+import { supabase } from '../lib/supabase'
 
 interface DashboardLayoutProps {
   children: React.ReactNode
@@ -35,10 +36,31 @@ const navItems = [
 export function DashboardLayout({ children }: DashboardLayoutProps) {
   const location = useLocation()
   const navigate = useNavigate()
-  const { signOut } = useAuth()
+  const { user, signOut } = useAuth()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const [notifOpen, setNotifOpen] = useState(false)
+  const [podcastSlug, setPodcastSlug] = useState<string | null>(null)
+
+  useEffect(() => {
+    let active = true
+    async function loadSlug() {
+      if (!user) return
+      const { data } = await supabase
+        .from('podcasts')
+        .select('slug')
+        .eq('host_id', user.id)
+        .limit(1)
+        .maybeSingle()
+      if (active) {
+        setPodcastSlug(data?.slug ?? null)
+      }
+    }
+    loadSlug()
+    return () => {
+      active = false
+    }
+  }, [user])
 
   const handleSignOut = async () => {
     await signOut()
@@ -46,7 +68,8 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   }
 
   const handleCopyShareLink = () => {
-    const url = `${window.location.origin}/book/founder-stories`
+    if (!podcastSlug) return
+    const url = `${window.location.origin}/book/${podcastSlug}`
     navigator.clipboard?.writeText(url)
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
@@ -166,12 +189,21 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             >
               <Menu className="w-5 h-5" />
             </button>
-            <Link
-              to="/book/founder-stories"
-              className="text-xs sm:text-sm font-medium text-[#15803D] bg-[#EBF9EE] hover:bg-[#DCFCE7] px-3 py-1.5 rounded-full transition-colors"
-            >
-              View Public Page →
-            </Link>
+            {podcastSlug ? (
+              <Link
+                to={`/book/${podcastSlug}`}
+                className="text-xs sm:text-sm font-medium text-[#15803D] bg-[#EBF9EE] hover:bg-[#DCFCE7] px-3 py-1.5 rounded-full transition-colors"
+              >
+                View Public Page →
+              </Link>
+            ) : (
+              <Link
+                to="/dashboard/profile"
+                className="text-xs sm:text-sm font-medium text-[#4B5563] bg-[#F6FBF7] hover:bg-[#EBF9EE] px-3 py-1.5 rounded-full transition-colors"
+              >
+                Set Up Booking Page →
+              </Link>
+            )}
           </div>
 
           <div className="flex items-center gap-3 relative">
