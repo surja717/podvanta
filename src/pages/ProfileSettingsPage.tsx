@@ -313,14 +313,14 @@ export function ProfileSettingsPage() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-[#111827] mb-1.5">
-                    Podcast Name
+                    Booking Page Name
                   </label>
                   <input
                     type="text"
                     required
                     value={podcastName}
                     onChange={(e) => setPodcastName(e.target.value)}
-                    placeholder="Founder Stories"
+                    placeholder="e.g. Founder Stories, Design Consultations, 1:1 Coaching"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2EFE6] text-sm focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
                   />
                 </div>
