@@ -1,18 +1,11 @@
-
 import { Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 
 export function ProtectedRoute({ children }: { children: React.ReactNode }) {
-  const {
-    user,
-    loading,
-    subscriptionLoading,
-    hasWorkspaceAccess,
-  } = useAuth()
-
+  const { user, loading } = useAuth()
   const location = useLocation()
 
-  if (loading || (user && subscriptionLoading)) {
+  if (loading) {
     return (
       <div className="min-h-screen bg-[#F6FBF7] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
@@ -27,10 +20,6 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
 
   if (!user) {
     return <Navigate to="/auth/signin" state={{ from: location }} replace />
-  }
-
-  if (!hasWorkspaceAccess) {
-    return <Navigate to="/pricing" replace />
   }
 
   return <>{children}</>

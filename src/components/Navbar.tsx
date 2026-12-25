@@ -10,8 +10,8 @@ export function Navbar() {
 
   const navLinks = [
     { label: 'Features', href: '/#features' },
-    { label: 'Pricing', href: '/pricing' },
-    { label: 'About', href: '/#how-it-works' },
+    { label: 'How It Works', href: '/#how-it-works' },
+    { label: 'FAQ', href: '/#faq' },
   ]
 
   return (

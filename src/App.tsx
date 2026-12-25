@@ -9,7 +9,6 @@ import { BookingConfirmationPage } from './pages/BookingConfirmationPage'
 import { AvailabilityPage } from './pages/AvailabilityPage'
 import { BookingsPage } from './pages/BookingsPage'
 import { ProfileSettingsPage } from './pages/ProfileSettingsPage'
-import { PricingPage } from './pages/PricingPage'
 import { AuthProvider } from './contexts/AuthContext'
 import { ProtectedRoute } from './components/ProtectedRoute'
 
@@ -35,7 +34,7 @@ export function App() {
         <ScrollToHash />
         <Routes>
           <Route path="/" element={<LandingPage />} />
-          <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/pricing" element={<Navigate to="/auth/signup" replace />} />
 
           {/* Auth */}
           <Route path="/auth/signin" element={<AuthPage mode="signin" />} />

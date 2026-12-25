@@ -4,7 +4,6 @@ import {
   CalendarCheck,
   Clock,
   Sparkles,
-  Check,
   Mic,
   Globe,
   ShieldCheck,
@@ -118,8 +117,8 @@ const faqs = [
     a: 'No! Anyone can open your public Podvanta link, pick a date and time, fill in their details, and book without signing up.',
   },
   {
-    q: 'How does the 5-Day Free Trial work?',
-    a: 'Start with full product access for 5 days — $0 and no payment details required. The trial ends automatically after five days.',
+    q: 'Is Podvanta really free?',
+    a: 'Yes! Podvanta is 100% free for everyone — no trials, no credit card required, and no hidden fees.',
   },
   {
     q: 'Can I approve bookings before they are confirmed?',
@@ -311,79 +310,6 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Pricing Preview */}
-      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#111827]">
-            Simple, Transparent Pricing
-          </h2>
-          <p className="text-[#4B5563] mt-3">Start with a 5-day free trial. Upgrade when you’re ready.</p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          <Card className="p-6 flex flex-col justify-between">
-            <div>
-              <h3 className="font-display text-xl font-bold text-[#111827]">5-Day Free Trial</h3>
-              <p className="text-sm text-[#4B5563] mt-1">Full access, zero commitment</p>
-              <div className="mt-5 flex items-baseline gap-1">
-                <span className="font-display text-4xl font-extrabold text-[#111827]">$0</span>
-                <span className="text-sm text-[#4B5563]">/5 days</span>
-              </div>
-              <ul className="mt-6 space-y-3 text-sm text-[#4B5563]">
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#15803D]" /> No payment details required</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#15803D]" /> Full product access during trial</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#15803D]" /> Ends automatically after 5 days</li>
-              </ul>
-            </div>
-            <Link to="/auth/signup" className="mt-8 block">
-              <Button variant="outline" className="w-full">Start 5-Day Trial</Button>
-            </Link>
-          </Card>
-
-          <Card className="p-6 flex flex-col justify-between border-2 border-[#22C55E] relative">
-            <Badge variant="pro" className="absolute -top-3 right-6">Most Popular</Badge>
-            <div>
-              <h3 className="font-display text-xl font-bold text-[#111827]">Pro Monthly</h3>
-              <p className="text-sm text-[#4B5563] mt-1">For active hosts & professionals</p>
-              <div className="mt-5 flex items-baseline gap-1">
-                <span className="font-display text-4xl font-extrabold text-[#111827]">$4.99</span>
-                <span className="text-sm text-[#4B5563]">/month</span>
-              </div>
-              <ul className="mt-6 space-y-3 text-sm text-[#4B5563]">
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#15803D]" /> Unlimited bookings</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#15803D]" /> Custom branding</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#15803D]" /> Advanced intake forms</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#15803D]" /> Booking approval controls</li>
-              </ul>
-            </div>
-            <Link to="/pricing" className="mt-8 block">
-              <Button className="w-full">View Pro Plan</Button>
-            </Link>
-          </Card>
-
-          <Card className="p-6 flex flex-col justify-between relative">
-            <Badge variant="confirmed" className="absolute -top-3 right-6">Best Value</Badge>
-            <div>
-              <h3 className="font-display text-xl font-bold text-[#111827]">Pro Yearly</h3>
-              <p className="text-sm text-[#4B5563] mt-1">Save over 58% annually</p>
-              <div className="mt-5 flex items-baseline gap-1">
-                <span className="font-display text-4xl font-extrabold text-[#111827]">$24.99</span>
-                <span className="text-sm text-[#4B5563]">/year</span>
-              </div>
-              <ul className="mt-6 space-y-3 text-sm text-[#4B5563]">
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#15803D]" /> All Pro features</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#15803D]" /> Annual billing</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#15803D]" /> Booking analytics</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#15803D]" /> Best value pricing</li>
-              </ul>
-            </div>
-            <Link to="/pricing" className="mt-8 block">
-              <Button variant="secondary" className="w-full">Compare Plans</Button>
-            </Link>
-          </Card>
-        </div>
-      </section>
-
       {/* FAQ */}
       <section id="faq" className="py-16 bg-white border-t border-[#E2EFE6]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -410,7 +336,7 @@ export function LandingPage() {
             <span className="text-xs text-[#4B5563] ml-2">© 2026 Podvanta · Book better. Connect smarter.</span>
           </div>
           <div className="flex items-center gap-6 text-sm text-[#4B5563]">
-            <Link to="/pricing" className="hover:text-[#15803D]">Pricing</Link>
+            <a href="#features" className="hover:text-[#15803D]">Features</a>
             <Link to="/auth/signin" className="hover:text-[#15803D]">Sign In</Link>
           </div>
         </div>

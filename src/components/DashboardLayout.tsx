@@ -7,7 +7,6 @@ import {
   UserCircle,
   Share2,
   Settings,
-  Sparkles,
   HelpCircle,
   Bell,
   Menu,
@@ -121,14 +120,6 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
       </div>
 
       <div className="space-y-1 pt-6 border-t border-[#E2EFE6]">
-        <Link
-          to="/pricing"
-          onClick={() => setSidebarOpen(false)}
-          className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#15803D] bg-[#EBF9EE] hover:bg-[#DCFCE7] transition-colors"
-        >
-          <Sparkles className="w-4 h-4" />
-          Upgrade to Pro
-        </Link>
         <Link
           to="/#faq"
           onClick={() => setSidebarOpen(false)}
