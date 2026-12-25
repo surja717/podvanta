@@ -191,17 +191,6 @@ export function LandingPage() {
             <div className="lg:col-span-6 flex flex-col items-center relative">
               <div className="relative bg-white rounded-3xl border border-[#E2EFE6] p-6 sm:p-8 shadow-[0_20px_50px_-12px_rgba(21,128,61,0.12)] w-full max-w-md flex flex-col items-center">
                 <PandaMascot variant="hero" className="w-64 sm:w-72" />
-                <div className="w-full mt-4 pt-4 border-t border-[#E2EFE6] flex items-center justify-between">
-                  <div>
-                    <p className="text-xs font-medium text-[#4B5563]">Live Public Page</p>
-                    <p className="text-sm font-bold text-[#111827]">podvanta.xyz/book/founder-stories</p>
-                  </div>
-                  <Link to="/book/founder-stories">
-                    <Button size="sm" variant="secondary">
-                      Preview
-                    </Button>
-                  </Link>
-                </div>
               </div>
             </div>
           </div>
@@ -422,7 +411,6 @@ export function LandingPage() {
           </div>
           <div className="flex items-center gap-6 text-sm text-[#4B5563]">
             <Link to="/pricing" className="hover:text-[#15803D]">Pricing</Link>
-            <Link to="/book/founder-stories" className="hover:text-[#15803D]">Demo Page</Link>
             <Link to="/auth/signin" className="hover:text-[#15803D]">Sign In</Link>
           </div>
         </div>
