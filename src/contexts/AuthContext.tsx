@@ -97,6 +97,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [user?.id])
 
+  useEffect(() => {
+    if (!user?.id || !user.email) return
+    const storageKey = `podvanta_klibon_signup_${user.id}`
+    try {
+      if (localStorage.getItem(storageKey)) return
+      if (typeof window.Klibon?.signup === 'function') {
+        window.Klibon.signup(user.email)
+        localStorage.setItem(storageKey, '1')
+      }
+    } catch {
+      // Ignore storage or third-party script errors
+    }
+  }, [user?.id, user?.email])
+
   const now = Date.now()
   const appPaddleEnv =
     import.meta.env.VITE_PADDLE_ENV === 'sandbox' ? 'sandbox' : 'production'

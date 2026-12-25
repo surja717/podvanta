@@ -134,6 +134,12 @@ export function PricingPage() {
 
       setPaddle(instance)
 
+      const rawReferral = window.Klibon?.referral?.() ?? null
+      const klibonCode =
+        typeof rawReferral === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(rawReferral)
+          ? rawReferral
+          : undefined
+
       instance.Checkout.open({
         items: [
           {
@@ -143,6 +149,7 @@ export function PricingPage() {
         ],
         customData: {
           user_id: user.id,
+          klibon: klibonCode ?? '',
         },
         customer: user.email
           ? {
