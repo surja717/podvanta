@@ -14,6 +14,8 @@ import {
   Building2,
   UserCheck,
   Sliders,
+  CheckCircle2,
+  Zap,
 } from 'lucide-react'
 import { Navbar } from '../components/Navbar'
 import { PandaMascot } from '../components/PandaMascot'
@@ -136,60 +138,79 @@ export function LandingPage() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden pt-14 pb-20 sm:pt-24 sm:pb-28">
+        <div
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full bg-[#DCFCE7]/70 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DCFCE7] text-[#15803D] text-xs font-semibold">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#BBF7D0] shadow-xs text-[#15803D] text-xs font-semibold">
                 <Sparkles className="w-3.5 h-3.5" />
-                Online Booking & Appointment Scheduling
+                100% Free Online Booking & Scheduling
               </div>
 
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-[#111827] leading-[1.1]">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-[#111827] leading-[1.08]">
                 Your Time.{' '}
                 <span className="text-[#15803D]">Your Bookings.</span>{' '}
                 One Platform.
               </h1>
 
               <p className="text-base sm:text-lg text-[#4B5563] max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                Make scheduling effortless. Create your booking page, share one link, and let
-                clients, guests, and collaborators book time with you.
+                Make scheduling effortless. Create your personal booking page, share one link, and let
+                clients, podcast guests, and collaborators book time with you — completely free.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
                 <Link to="/auth/signup" className="w-full sm:w-auto">
-                  <Button size="lg" className="w-full sm:w-auto px-7">
+                  <Button size="lg" className="w-full sm:w-auto px-8 py-3.5 text-base shadow-md shadow-[#15803D]/20">
                     Get Started Free
                     <ArrowRight className="w-4 h-4" />
                   </Button>
                 </Link>
                 <a href="#features" className="w-full sm:w-auto">
-                  <Button variant="outline" size="lg" className="w-full sm:w-auto px-6">
+                  <Button variant="outline" size="lg" className="w-full sm:w-auto px-7 py-3.5 text-base bg-white">
                     Explore Features
                   </Button>
                 </a>
               </div>
 
-              <div className="pt-4 flex items-center justify-center lg:justify-start gap-3 text-sm text-[#4B5563]">
-                <div className="flex -space-x-2">
-                  {['#DCFCE7', '#FEF3C7', '#DBEAFE', '#FCE7F3'].map((bg, i) => (
-                    <div
-                      key={i}
-                      className="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-xs font-bold text-[#111827]"
-                      style={{ backgroundColor: bg }}
-                    >
-                      {['S', 'R', 'A', 'L'][i]}
-                    </div>
-                  ))}
-                </div>
-                <span>Built for podcast hosts, creators, freelancers & teams</span>
+              <div className="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm text-[#4B5563]">
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#15803D]" /> No credit card required
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Zap className="w-4 h-4 text-[#15803D]" /> Setup in 2 minutes
+                </span>
               </div>
             </div>
 
-            {/* Hero Mascot + Mini Preview */}
+            {/* Hero Mascot + Live Card */}
             <div className="lg:col-span-6 flex flex-col items-center relative">
-              <div className="relative bg-white rounded-3xl border border-[#E2EFE6] p-6 sm:p-8 shadow-[0_20px_50px_-12px_rgba(21,128,61,0.12)] w-full max-w-md flex flex-col items-center">
-                <PandaMascot variant="hero" className="w-64 sm:w-72" />
+              <div className="relative bg-white rounded-3xl border border-[#D1FAE5] p-6 sm:p-8 shadow-[0_24px_60px_-15px_rgba(21,128,61,0.18)] w-full max-w-md flex flex-col items-center">
+                <div className="w-full flex items-center justify-between mb-3">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#15803D] bg-[#EBF9EE] px-3 py-1 rounded-full">
+                    <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
+                    Booking Page Ready
+                  </span>
+                  <span className="text-xs text-[#4B5563]">UTC Auto-Sync</span>
+                </div>
+                <PandaMascot variant="hero" className="w-60 sm:w-68" />
+                <div className="w-full mt-4 pt-4 border-t border-[#E2EFE6] grid grid-cols-3 gap-2 text-center">
+                  <div className="rounded-xl bg-[#F6FBF7] py-2 px-2">
+                    <p className="text-[11px] text-[#4B5563]">10:00 AM</p>
+                    <p className="text-xs font-bold text-[#15803D]">Available</p>
+                  </div>
+                  <div className="rounded-xl bg-[#15803D] py-2 px-2 text-white">
+                    <p className="text-[11px] text-green-100">11:30 AM</p>
+                    <p className="text-xs font-bold">Selected</p>
+                  </div>
+                  <div className="rounded-xl bg-[#F6FBF7] py-2 px-2">
+                    <p className="text-[11px] text-[#4B5563]">2:00 PM</p>
+                    <p className="text-xs font-bold text-[#15803D]">Available</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -197,13 +218,13 @@ export function LandingPage() {
       </section>
 
       {/* Product Preview Strip */}
-      <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-        <Card className="p-6 sm:p-8 bg-white/90">
+      <section className="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        <Card className="p-6 sm:p-8 bg-white border-[#D1FAE5]">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
             <div>
-              <Badge variant="confirmed">Interactive Preview</Badge>
+              <Badge variant="confirmed">Calm Workspace</Badge>
               <h2 className="font-display text-2xl font-bold text-[#111827] mt-2">
-                Everything you need in one calm workspace
+                Everything you need in one place
               </h2>
             </div>
             <Link to="/dashboard">
@@ -213,28 +234,31 @@ export function LandingPage() {
             </Link>
           </div>
           <div className="grid sm:grid-cols-3 gap-4">
-            <div className="rounded-xl bg-[#F6FBF7] border border-[#E2EFE6] p-4">
+            <div className="rounded-2xl bg-[#F6FBF7] border border-[#E2EFE6] p-5">
               <p className="text-xs font-medium text-[#4B5563]">Total Bookings</p>
-              <p className="font-display text-2xl font-extrabold text-[#111827] mt-1">12</p>
-              <p className="text-xs text-[#15803D] mt-1">10 confirmed · 2 pending</p>
+              <p className="font-display text-3xl font-extrabold text-[#111827] mt-1">12</p>
+              <p className="text-xs text-[#15803D] font-medium mt-1">10 confirmed · 2 pending</p>
             </div>
-            <div className="rounded-xl bg-[#F6FBF7] border border-[#E2EFE6] p-4">
+            <div className="rounded-2xl bg-[#F6FBF7] border border-[#E2EFE6] p-5">
               <p className="text-xs font-medium text-[#4B5563]">Next Session</p>
-              <p className="font-display text-base font-bold text-[#111827] mt-1">Riya Sharma</p>
+              <p className="font-display text-lg font-bold text-[#111827] mt-1">Riya Sharma</p>
               <p className="text-xs text-[#4B5563] mt-1">Dec 15, 2026 · 7:30 PM IST</p>
             </div>
-            <div className="rounded-xl bg-[#F6FBF7] border border-[#E2EFE6] p-4">
+            <div className="rounded-2xl bg-[#F6FBF7] border border-[#E2EFE6] p-5">
               <p className="text-xs font-medium text-[#4B5563]">Meeting Topic</p>
-              <p className="font-display text-base font-bold text-[#111827] mt-1">AI in Education</p>
-              <p className="text-xs text-[#15803D] mt-1">Approved & scheduled ✓</p>
+              <p className="font-display text-lg font-bold text-[#111827] mt-1">AI in Education</p>
+              <p className="text-xs text-[#15803D] font-medium mt-1">Approved & scheduled ✓</p>
             </div>
           </div>
         </Card>
       </section>
 
       {/* Features Section */}
-      <section id="features" className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="text-center max-w-2xl mx-auto mb-12">
+      <section id="features" className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <span className="inline-block text-xs font-bold uppercase tracking-wider text-[#15803D] bg-[#DCFCE7] px-3 py-1 rounded-full mb-3">
+            Features
+          </span>
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#111827]">
             Scheduling built for modern work
           </h2>
@@ -247,7 +271,10 @@ export function LandingPage() {
           {features.map((f) => {
             const Icon = f.icon
             return (
-              <Card key={f.title} className="p-6 hover:border-[#BBF7D0] transition-colors">
+              <Card
+                key={f.title}
+                className="p-6 hover:border-[#86EFAC] hover:-translate-y-0.5 transition-all duration-200"
+              >
                 <div className="w-11 h-11 rounded-xl bg-[#DCFCE7] text-[#15803D] flex items-center justify-center mb-4">
                   <Icon className="w-5 h-5" />
                 </div>
@@ -260,9 +287,12 @@ export function LandingPage() {
       </section>
 
       {/* Target Audience Section */}
-      <section className="py-16 bg-white border-y border-[#E2EFE6]">
+      <section className="py-16 sm:py-20 bg-white border-y border-[#E2EFE6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <span className="inline-block text-xs font-bold uppercase tracking-wider text-[#15803D] bg-[#DCFCE7] px-3 py-1 rounded-full mb-3">
+              Who It’s For
+            </span>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#111827]">
               Made for everyone who books time
             </h2>
@@ -274,7 +304,10 @@ export function LandingPage() {
             {audiences.map((a) => {
               const Icon = a.icon
               return (
-                <Card key={a.title} className="p-6 bg-[#F6FBF7]/60">
+                <Card
+                  key={a.title}
+                  className="p-6 bg-[#F6FBF7]/70 hover:bg-white hover:border-[#86EFAC] transition-all duration-200"
+                >
                   <div className="w-10 h-10 rounded-xl bg-[#DCFCE7] text-[#15803D] flex items-center justify-center mb-3.5">
                     <Icon className="w-5 h-5" />
                   </div>
@@ -288,7 +321,7 @@ export function LandingPage() {
       </section>
 
       {/* How It Works */}
-      <section id="how-it-works" className="py-16 bg-[#EBF9EE]/70 border-b border-[#E2EFE6]">
+      <section id="how-it-works" className="py-16 sm:py-20 bg-[#EBF9EE]/70 border-b border-[#E2EFE6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#111827]">
@@ -311,7 +344,7 @@ export function LandingPage() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="py-16 bg-white border-t border-[#E2EFE6]">
+      <section id="faq" className="py-16 sm:py-20 bg-white border-b border-[#E2EFE6]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-display text-3xl font-extrabold text-[#111827] text-center mb-10">
             Frequently Asked Questions
@@ -323,6 +356,28 @@ export function LandingPage() {
                 <p className="text-sm text-[#4B5563] mt-2 leading-relaxed">{item.a}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Bottom CTA */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto rounded-3xl bg-[#15803D] text-white p-8 sm:p-12 text-center shadow-xl shadow-[#15803D]/15">
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold">
+            Ready to simplify your scheduling?
+          </h2>
+          <p className="text-green-100 mt-2.5 max-w-xl mx-auto text-sm sm:text-base">
+            Create your free Podvanta booking page in minutes and start accepting bookings today.
+          </p>
+          <div className="mt-6">
+            <Link to="/auth/signup">
+              <Button
+                size="lg"
+                className="bg-white text-[#15803D] hover:bg-[#EBF9EE] px-8 font-bold"
+              >
+                Create Your Free Page →
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
