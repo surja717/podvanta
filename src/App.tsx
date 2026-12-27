@@ -9,6 +9,7 @@ import { BookingConfirmationPage } from './pages/BookingConfirmationPage'
 import { AvailabilityPage } from './pages/AvailabilityPage'
 import { BookingsPage } from './pages/BookingsPage'
 import { ProfileSettingsPage } from './pages/ProfileSettingsPage'
+import { AdminEmailsPage } from './pages/AdminEmailsPage'
 import { AuthProvider } from './contexts/AuthContext'
 import { ProtectedRoute } from './components/ProtectedRoute'
 
@@ -53,6 +54,7 @@ export function App() {
           <Route path="/dashboard/availability" element={<ProtectedRoute><AvailabilityPage /></ProtectedRoute>} />
           <Route path="/dashboard/profile" element={<ProtectedRoute><ProfileSettingsPage /></ProtectedRoute>} />
           <Route path="/dashboard/settings" element={<ProtectedRoute><ProfileSettingsPage /></ProtectedRoute>} />
+          <Route path="/dashboard/admin/emails" element={<ProtectedRoute><AdminEmailsPage /></ProtectedRoute>} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

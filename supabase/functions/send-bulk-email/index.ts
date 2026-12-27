@@ -157,6 +157,48 @@ Deno.serve(async (req: Request) => {
   }
 
   const body = await req.json()
+  const action = typeof body.action === 'string' ? body.action : 'send'
+
+  if (action === 'list_users') {
+    const { data: profilesData, error: profListErr } = await supabaseAdmin
+      .from('profiles')
+      .select('id, full_name, marketing_opt_in, marketing_unsubscribed_at')
+      .order('created_at', { ascending: false })
+
+    if (profListErr) {
+      return new Response(JSON.stringify({ error: profListErr.message }), {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
+    const users: Array<{
+      id: string
+      email: string
+      full_name: string
+      marketing_opt_in: boolean
+      marketing_unsubscribed_at: string | null
+    }> = []
+
+    for (const p of profilesData || []) {
+      const { data: uData } = await supabaseAdmin.auth.admin.getUserById(p.id)
+      if (uData?.user?.email) {
+        users.push({
+          id: p.id,
+          email: uData.user.email,
+          full_name: p.full_name || '',
+          marketing_opt_in: Boolean(p.marketing_opt_in),
+          marketing_unsubscribed_at: p.marketing_unsubscribed_at ?? null,
+        })
+      }
+    }
+
+    return new Response(JSON.stringify({ ok: true, users }), {
+      status: 200,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  }
+
   const subject = typeof body.subject === 'string' ? body.subject.trim() : ''
   const messageHtml = typeof body.message_html === 'string' ? body.message_html.trim() : ''
   const selectedUserIds = Array.isArray(body.user_ids) ? (body.user_ids as string[]) : null
