@@ -52,13 +52,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!user?.id || !user.email) return
     const storageKey = `podvanta_klibon_signup_${user.id}`
     try {
-      if (localStorage.getItem(storageKey)) return
-      if (typeof window.Klibon?.signup === 'function') {
+      if (!localStorage.getItem(storageKey) && typeof window.Klibon?.signup === 'function') {
         window.Klibon.signup(user.email)
         localStorage.setItem(storageKey, '1')
       }
     } catch {
       // Ignore storage or third-party script errors
+    }
+
+    const welcomeKey = `podvanta_welcome_sent_${user.id}`
+    try {
+      if (!localStorage.getItem(welcomeKey)) {
+        localStorage.setItem(welcomeKey, '1')
+        supabase.functions.invoke('send-transactional-email', {
+          body: { type: 'welcome' },
+        }).catch(() => {})
+      }
+    } catch {
+      // Ignore non-blocking welcome email errors
     }
   }, [user?.id, user?.email])
 

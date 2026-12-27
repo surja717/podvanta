@@ -200,6 +200,12 @@ export function GuestBookingFormPage() {
       return
     }
 
+    supabase.functions
+      .invoke('send-transactional-email', {
+        body: { type: 'booking_created', booking_id: result.booking_id },
+      })
+      .catch(() => {})
+
     const params = new URLSearchParams({
       id: result.booking_id,
       status: result.booking_status,

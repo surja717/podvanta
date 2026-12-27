@@ -99,6 +99,12 @@ export function BookingsPage() {
     if (selected?.id === id) {
       setSelected((prev) => (prev ? { ...prev, status: nextStatus } : null))
     }
+
+    supabase.functions
+      .invoke('send-transactional-email', {
+        body: { type: 'booking_status_updated', booking_id: id },
+      })
+      .catch(() => {})
   }
 
   const filtered = bookings.filter((b) => (tab === 'all' ? true : b.status === tab))

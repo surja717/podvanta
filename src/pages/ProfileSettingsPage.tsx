@@ -21,6 +21,7 @@ export function ProfileSettingsPage() {
   const [website, setWebsite] = useState('')
   const [social, setSocial] = useState('')
   const [requireApproval, setRequireApproval] = useState(true)
+  const [marketingOptIn, setMarketingOptIn] = useState(false)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
@@ -35,7 +36,7 @@ export function ProfileSettingsPage() {
 
       const { data: profile } = await supabase
         .from('profiles')
-        .select('full_name, timezone, avatar_url')
+        .select('full_name, timezone, avatar_url, marketing_opt_in')
         .eq('id', user.id)
         .maybeSingle()
 
@@ -49,6 +50,7 @@ export function ProfileSettingsPage() {
       if (!active) return
       setHostName(profile?.full_name || '')
       setAvatarUrl(profile?.avatar_url || null)
+      setMarketingOptIn(Boolean(profile?.marketing_opt_in))
       setTimezone(profile?.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC')
 
       if (podcast) {
@@ -168,7 +170,12 @@ export function ProfileSettingsPage() {
 
     const { error: profErr } = await supabase
       .from('profiles')
-      .update({ full_name: hostName.trim(), timezone: timezone.trim() || 'UTC' })
+      .update({
+        full_name: hostName.trim(),
+        timezone: timezone.trim() || 'UTC',
+        marketing_opt_in: marketingOptIn,
+        marketing_unsubscribed_at: marketingOptIn ? null : new Date().toISOString(),
+      })
       .eq('id', user.id)
 
     if (profErr) {
@@ -393,6 +400,21 @@ export function ProfileSettingsPage() {
                   type="checkbox"
                   checked={requireApproval}
                   onChange={(e) => setRequireApproval(e.target.checked)}
+                  className="w-5 h-5 accent-[#15803D] cursor-pointer"
+                />
+              </div>
+
+              <div className="pt-4 border-t border-[#E2EFE6] flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-semibold text-[#111827]">Product Announcements & Updates</p>
+                  <p className="text-xs text-[#4B5563]">
+                    Receive occasional Podvanta updates by email (transactional booking emails are always sent).
+                  </p>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={marketingOptIn}
+                  onChange={(e) => setMarketingOptIn(e.target.checked)}
                   className="w-5 h-5 accent-[#15803D] cursor-pointer"
                 />
               </div>
