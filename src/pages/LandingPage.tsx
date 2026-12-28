@@ -370,6 +370,7 @@ export function LandingPage() {
           </div>
           <div className="flex items-center gap-6 text-sm text-[#4B5563]">
             <a href="#features" className="hover:text-[#15803D]">Features</a>
+            <Link to="/blog" className="hover:text-[#15803D]">Blog</Link>
             <Link to="/auth/signin" className="hover:text-[#15803D]">Sign In</Link>
           </div>
         </div>

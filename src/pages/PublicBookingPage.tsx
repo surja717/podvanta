@@ -465,6 +465,15 @@ export function PublicBookingPage() {
             </div>
           )}
         </Card>
+
+        <div className="text-center pt-2 pb-4">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4B5563] hover:text-[#15803D] transition-colors"
+          >
+            Powered by <span className="font-bold text-[#15803D]">Podvanta</span> · Create your free booking page →
+          </Link>
+        </div>
       </main>
     </div>
   )
