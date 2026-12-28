@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { LandingPage } from './pages/LandingPage'
 import { AuthPage } from './pages/AuthPage'
+import { AuthCallbackPage } from './pages/AuthCallbackPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { PublicBookingPage } from './pages/PublicBookingPage'
 import { GuestBookingFormPage } from './pages/GuestBookingFormPage'
@@ -45,6 +46,7 @@ export function App() {
           <Route path="/auth/signup" element={<AuthPage mode="signup" />} />
           <Route path="/auth/forgot-password" element={<AuthPage mode="forgot" />} />
           <Route path="/auth/verify" element={<AuthPage mode="verify" />} />
+          <Route path="/auth/callback" element={<AuthCallbackPage />} />
 
           {/* Public Guest Booking Flow */}
           <Route path="/book/:slug" element={<PublicBookingPage />} />
