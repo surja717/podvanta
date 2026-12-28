@@ -147,4 +147,120 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: 'free-appointment-scheduling-software',
+    title: 'Best Free Appointment Scheduling Software for Small Businesses (2026)',
+    description:
+      'Compare free online appointment scheduling tools for small businesses, agencies, and solo founders—without monthly per-seat fees.',
+    category: 'Business',
+    readTime: '4 min read',
+    publishedAt: 'Dec 28, 2026',
+    sections: [
+      {
+        heading: 'Why small businesses overpay for booking software',
+        paragraphs: [
+          'Many appointment scheduling platforms charge $12–$25 per month just to let clients pick a time slot and receive a confirmation.',
+          'For solo service providers, agencies, and local studios, a lightweight, 100% free booking page covers 95% of daily scheduling needs.',
+        ],
+      },
+      {
+        heading: 'Essential features every business booking page needs',
+        paragraphs: [
+          'Look for custom booking URLs, multiple daily availability windows, buffer times between appointments, automatic timezone conversion, and approval controls—all included free in Podvanta.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'how-to-share-availability-link',
+    title: 'How to Share Your Availability Link Without Sounding Pushy',
+    description:
+      'Simple email and DM templates for sharing your Podvanta booking link with clients, podcast guests, and collaborators.',
+    category: 'Productivity',
+    readTime: '3 min read',
+    publishedAt: 'Dec 28, 2026',
+    sections: [
+      {
+        heading: 'Keep it polite and optional',
+        paragraphs: [
+          'Instead of dropping a bare URL, frame your link as a convenience: "Feel free to grab any time that works best for you here, or let me know a couple of windows you prefer."',
+        ],
+      },
+      {
+        heading: 'Where to place your booking link',
+        paragraphs: [
+          'Add your Podvanta link to your email signature, LinkedIn featured section, X bio, and podcast guest outreach emails so people can book immediately.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'calendly-vs-podvanta-free',
+    title: 'Calendly Free Plan vs Podvanta: Which Is Better in 2026?',
+    description:
+      'A side-by-side comparison of Calendly’s free tier and Podvanta’s 100% free booking platform for creators, hosts, and freelancers.',
+    category: 'Comparisons',
+    readTime: '4 min read',
+    publishedAt: 'Dec 28, 2026',
+    sections: [
+      {
+        heading: 'No hidden paywalls or upgrade prompts',
+        paragraphs: [
+          'Podvanta has no paid tiers—every user gets custom booking pages, multiple availability intervals per day, buffer times, custom intake questions, and approval controls for $0.',
+        ],
+      },
+      {
+        heading: 'Built for guests and clients alike',
+        paragraphs: [
+          'Invitees never need an account to book, and every slot automatically converts to their local timezone.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'client-onboarding-booking-form',
+    title: 'How to Collect Client Info Before a Meeting Using Intake Questions',
+    description:
+      'Save 15 minutes on every discovery call or podcast interview by collecting topics, websites, and goals during booking.',
+    category: 'Guides',
+    readTime: '3 min read',
+    publishedAt: 'Dec 28, 2026',
+    sections: [
+      {
+        heading: 'Stop starting meetings unprepared',
+        paragraphs: [
+          'When clients or guests submit their topic, short introduction, and website while booking, you walk into every call with full context.',
+        ],
+      },
+      {
+        heading: 'Keep your booking form short',
+        paragraphs: [
+          'Ask only what you truly need—name, email, topic, and 1–2 focused questions—so completion rates stay high.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'timezone-scheduling-tool-remote-teams',
+    title: 'Best Free Timezone Scheduling Tool for Remote Creators & Consultants',
+    description:
+      'Never miss a call due to EST, PST, GMT, or IST confusion. Learn how UTC-backed booking pages keep global schedules accurate.',
+    category: 'Remote Work',
+    readTime: '3 min read',
+    publishedAt: 'Dec 28, 2026',
+    sections: [
+      {
+        heading: 'Why manual timezone math fails',
+        paragraphs: [
+          'Daylight saving shifts and global collaborations make manual timezone conversion error-prone.',
+        ],
+      },
+      {
+        heading: 'How Podvanta handles timezones automatically',
+        paragraphs: [
+          'Podvanta stores all availability and bookings in UTC and displays open slots in your visitor’s exact browser IANA timezone.',
+        ],
+      },
+    ],
+  },
 ]
