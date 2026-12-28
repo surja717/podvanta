@@ -14,7 +14,6 @@ import {
   Building2,
   UserCheck,
   Sliders,
-  CheckCircle2,
   Calendar,
 } from 'lucide-react'
 import { Navbar } from '../components/Navbar'
