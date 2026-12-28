@@ -160,62 +160,70 @@ export function LandingPage() {
               </p>
             </div>
 
-            {/* Right: Floating Dark-Green Header Booking Widget */}
-            <div className="lg:col-span-7 relative flex items-center justify-center lg:justify-end z-10">
-              <div className="w-full max-w-[330px] rounded-3xl bg-white border border-[#D1FAE5] shadow-[0_28px_70px_-15px_rgba(20,83,45,0.25)] overflow-hidden">
-                <div className="bg-[#14532D] text-white px-5 py-4 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <PandaMascot variant="avatar" className="w-9 h-9 border-0 bg-white/15 p-1" />
-                    <div>
-                      <p className="font-display font-bold text-sm">Podvanta Booking</p>
-                      <p className="text-[11px] text-green-200 flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#4ADE80]" /> Available now
-                      </p>
-                    </div>
-                  </div>
-                  <span className="text-[11px] text-green-100">45 min</span>
+            {/* Right: Open space for Panda & Bamboo */}
+            <div className="lg:col-span-7 hidden lg:block min-h-[340px]" aria-hidden="true" />
+          </div>
+        </div>
+      </section>
+
+      {/* Demo Booking Preview Section (above Features) */}
+      <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
+        <div className="rounded-3xl bg-white border border-[#D1FAE5] shadow-[0_24px_60px_-15px_rgba(20,83,45,0.14)] overflow-hidden">
+          <div className="bg-[#14532D] text-white px-6 py-4 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <PandaMascot variant="avatar" className="w-10 h-10 border-0 bg-white/15 p-1" />
+              <div>
+                <p className="font-display font-bold text-base">Podvanta Booking</p>
+                <p className="text-xs text-green-200 flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#4ADE80]" /> Available now · Live Preview
+                </p>
+              </div>
+            </div>
+            <span className="text-xs font-medium text-green-100 bg-white/10 px-3 py-1 rounded-full">
+              45 min session
+            </span>
+          </div>
+
+          <div className="p-6 sm:p-8 grid md:grid-cols-12 gap-6 items-center">
+            <div className="md:col-span-7 rounded-2xl bg-[#F6FBF7] border border-[#E2EFE6] p-4 sm:p-5">
+              <div className="flex items-center justify-between text-xs font-bold text-[#111827] mb-3">
+                <span className="inline-flex items-center gap-1.5">
+                  <Calendar className="w-4 h-4 text-[#15803D]" /> Select a Date
+                </span>
+                <span className="text-[11px] font-medium text-[#4B5563]">UTC Auto-Sync</span>
+              </div>
+              <div className="grid grid-cols-7 gap-1.5 text-center text-xs">
+                {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (
+                  <span key={i} className="text-[#4B5563] font-medium py-1">{d}</span>
+                ))}
+                {[12, 13, 14, 15, 16, 17, 18].map((day) => (
+                  <span
+                    key={day}
+                    className={`py-2 rounded-xl font-semibold ${
+                      day === 15
+                        ? 'bg-[#14532D] text-white shadow-xs'
+                        : day === 14 || day === 16 || day === 17
+                          ? 'bg-white text-[#111827] border border-[#E2EFE6]'
+                          : 'text-gray-300'
+                    }`}
+                  >
+                    {day}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="md:col-span-5 space-y-3">
+              <p className="text-sm font-semibold text-[#111827]">Pick a time</p>
+              <div className="grid grid-cols-2 md:grid-cols-1 gap-2.5">
+                <div className="py-2.5 px-4 rounded-xl bg-[#F6FBF7] border border-[#E2EFE6] text-xs font-semibold text-[#111827] text-center">
+                  10:00 AM
                 </div>
-
-                <div className="p-5 space-y-4">
-                  <div className="rounded-2xl bg-[#F6FBF7] border border-[#E2EFE6] p-3.5">
-                    <div className="flex items-center justify-between text-xs font-bold text-[#111827] mb-2">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5 text-[#15803D]" /> Select a Date
-                      </span>
-                      <span className="text-[11px] font-medium text-[#4B5563]">UTC Sync</span>
-                    </div>
-                    <div className="grid grid-cols-7 gap-1 text-center text-[11px]">
-                      {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (
-                        <span key={i} className="text-[#4B5563] font-medium">{d}</span>
-                      ))}
-                      {[12, 13, 14, 15, 16, 17, 18].map((day) => (
-                        <span
-                          key={day}
-                          className={`py-1 rounded-lg font-semibold ${
-                            day === 15
-                              ? 'bg-[#14532D] text-white'
-                              : day === 14 || day === 16 || day === 17
-                                ? 'bg-white text-[#111827] border border-[#E2EFE6]'
-                                : 'text-gray-300'
-                          }`}
-                        >
-                          {day}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <p className="text-xs font-semibold text-[#4B5563]">Pick a time</p>
-                    <div className="grid grid-cols-2 gap-2">
-                      <div className="py-2 rounded-xl bg-[#F6FBF7] border border-[#E2EFE6] text-xs font-semibold text-[#111827] text-center">
-                        10:00 AM
-                      </div>
-                      <div className="py-2 rounded-xl bg-[#14532D] text-xs font-semibold text-white text-center shadow-xs">
-                        11:30 AM ✓
-                      </div>
-                    </div>
-                  </div>
+                <div className="py-2.5 px-4 rounded-xl bg-[#14532D] text-xs font-semibold text-white text-center shadow-xs">
+                  11:30 AM ✓
+                </div>
+                <div className="py-2.5 px-4 rounded-xl bg-[#F6FBF7] border border-[#E2EFE6] text-xs font-semibold text-[#111827] text-center">
+                  2:00 PM
                 </div>
               </div>
             </div>
