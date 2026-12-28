@@ -168,22 +168,9 @@ export function LandingPage() {
             </div>
 
             <div className="p-6 sm:p-10 grid md:grid-cols-12 gap-8 items-center">
-              <div className="md:col-span-5 flex flex-col items-center md:items-start text-center md:text-left space-y-4">
-                <div className="flex items-center gap-3.5">
-                  <PandaMascot variant="avatar" className="w-16 h-16 shrink-0" />
-                  <div>
-                    <div className="flex items-center gap-1.5">
-                      <p className="font-display text-lg font-bold text-[#111827]">Your Booking Page</p>
-                      <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />
-                    </div>
-                    <p className="text-xs text-[#4B5563]">45 min session · Auto timezone sync</p>
-                  </div>
-                </div>
-                <p className="text-sm text-[#4B5563] leading-relaxed">
-                  Share one clean link. Invitees pick a date, choose a time in their local timezone,
-                  and submit their details in seconds.
-                </p>
-                <div className="flex flex-wrap gap-2 text-xs font-medium text-[#15803D]">
+              <div className="md:col-span-5 flex flex-col items-center text-center space-y-4">
+                <PandaMascot variant="hero" className="w-56 sm:w-64" />
+                <div className="flex flex-wrap justify-center gap-2 text-xs font-medium text-[#15803D]">
                   <span className="px-3 py-1 rounded-full bg-[#EBF9EE]">No account needed</span>
                   <span className="px-3 py-1 rounded-full bg-[#EBF9EE]">Instant confirmation</span>
                 </div>

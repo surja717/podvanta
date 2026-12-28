@@ -106,14 +106,26 @@ export function PandaMascot({ variant = 'logo', className }: PandaMascotProps) {
     )
   }
 
-  // Hero panda with microphone
+  // Hero panda with microphone and bamboo
   return (
     <svg viewBox="0 0 320 290" className={cn('w-full max-w-[340px] h-auto', className)} fill="none" aria-hidden="true">
       {/* Soft mint backdrop */}
       <ellipse cx="165" cy="160" rx="130" ry="110" fill="#EBF9EE" />
+      {/* Left Bamboo Stalk */}
+      <rect x="34" y="68" width="12" height="186" rx="6" fill="#22C55E" stroke="#15803D" strokeWidth="2.5" />
+      <line x1="34" y1="115" x2="46" y2="115" stroke="#15803D" strokeWidth="2.5" />
+      <line x1="34" y1="168" x2="46" y2="168" stroke="#15803D" strokeWidth="2.5" />
+      <line x1="34" y1="215" x2="46" y2="215" stroke="#15803D" strokeWidth="2.5" />
+      <ellipse cx="22" cy="96" rx="14" ry="6" transform="rotate(-28 22 96)" fill="#4ADE80" stroke="#15803D" strokeWidth="2" />
+      <ellipse cx="58" cy="138" rx="14" ry="6" transform="rotate(25 58 138)" fill="#4ADE80" stroke="#15803D" strokeWidth="2" />
+      {/* Right Bamboo Stalk */}
+      <rect x="274" y="84" width="12" height="170" rx="6" fill="#22C55E" stroke="#15803D" strokeWidth="2.5" />
+      <line x1="274" y1="132" x2="286" y2="132" stroke="#15803D" strokeWidth="2.5" />
+      <line x1="274" y1="184" x2="286" y2="184" stroke="#15803D" strokeWidth="2.5" />
+      <ellipse cx="298" cy="110" rx="14" ry="6" transform="rotate(28 298 110)" fill="#4ADE80" stroke="#15803D" strokeWidth="2" />
+      <ellipse cx="262" cy="156" rx="14" ry="6" transform="rotate(-25 262 156)" fill="#4ADE80" stroke="#15803D" strokeWidth="2" />
       <circle cx="62" cy="70" r="6" fill="#86EFAC" />
-      <circle cx="272" cy="88" r="8" fill="#BBF7D0" />
-      <path d="M265 55C272 48 282 54 276 64" stroke="#22C55E" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="262" cy="68" r="7" fill="#BBF7D0" />
 
       {/* Body */}
       <ellipse cx="160" cy="215" rx="68" ry="52" fill="#111827" />
