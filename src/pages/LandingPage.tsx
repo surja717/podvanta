@@ -19,6 +19,7 @@ import {
 import { Navbar } from '../components/Navbar'
 import { PandaMascot } from '../components/PandaMascot'
 import { Button } from '../components/ui/Button'
+import heroPandaBg from '../assets/hero-panda.jpg'
 
 const features = [
   {
@@ -111,53 +112,20 @@ export function LandingPage() {
       <Navbar />
 
       {/* PandaReply-inspired Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#F5FBF6] via-[#EBF7EE] to-[#DCF2DF] pt-12 pb-24 sm:pt-20 sm:pb-28 border-b border-[#CBEAD0]">
-        {/* Right-side Bamboo Stalks */}
-        <svg
-          viewBox="0 0 220 420"
-          className="pointer-events-none hidden md:block absolute right-0 top-0 h-full w-48 lg:w-56 opacity-90"
-          fill="none"
+      <section
+        className="relative overflow-hidden bg-[#F5FBF6] bg-cover bg-bottom pt-14 pb-28 sm:pt-20 sm:pb-36 border-b border-[#CBEAD0]"
+        style={{ backgroundImage: `url(${heroPandaBg})` }}
+      >
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F5FBF6]/85 via-[#F5FBF6]/30 to-transparent lg:via-transparent"
           aria-hidden="true"
-        >
-          <rect x="135" y="-10" width="16" height="440" rx="8" fill="#4ADE80" stroke="#16A34A" strokeWidth="2" />
-          <line x1="135" y1="80" x2="151" y2="80" stroke="#15803D" strokeWidth="3" />
-          <line x1="135" y1="180" x2="151" y2="180" stroke="#15803D" strokeWidth="3" />
-          <line x1="135" y1="280" x2="151" y2="280" stroke="#15803D" strokeWidth="3" />
-          <rect x="175" y="-10" width="14" height="440" rx="7" fill="#22C55E" stroke="#15803D" strokeWidth="2" />
-          <line x1="175" y1="120" x2="189" y2="120" stroke="#14532D" strokeWidth="3" />
-          <line x1="175" y1="230" x2="189" y2="230" stroke="#14532D" strokeWidth="3" />
-          <ellipse cx="110" cy="65" rx="28" ry="8" transform="rotate(-24 110 65)" fill="#22C55E" />
-          <ellipse cx="118" cy="95" rx="24" ry="7" transform="rotate(18 118 95)" fill="#16A34A" />
-          <ellipse cx="158" cy="145" rx="26" ry="7" transform="rotate(-20 158 145)" fill="#15803D" />
-          <ellipse cx="112" cy="205" rx="26" ry="7" transform="rotate(-25 112 205)" fill="#22C55E" />
-        </svg>
-
-        {/* Bottom Grassy Hill + White Flowers */}
-        <svg
-          viewBox="0 0 1440 90"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute bottom-0 left-0 w-full h-14 sm:h-20"
-          aria-hidden="true"
-        >
-          <path d="M0,45 Q360,5 720,40 T1440,30 L1440,90 L0,90 Z" fill="#84CC16" opacity="0.85" />
-          <path d="M0,60 Q420,25 840,55 T1440,45 L1440,90 L0,90 Z" fill="#65A30D" />
-          <circle cx="140" cy="68" r="4" fill="#FFFFFF" />
-          <circle cx="140" cy="68" r="1.5" fill="#FACC15" />
-          <circle cx="290" cy="58" r="4" fill="#FFFFFF" />
-          <circle cx="290" cy="58" r="1.5" fill="#FACC15" />
-          <circle cx="520" cy="66" r="4" fill="#FFFFFF" />
-          <circle cx="520" cy="66" r="1.5" fill="#FACC15" />
-          <circle cx="960" cy="64" r="4" fill="#FFFFFF" />
-          <circle cx="960" cy="64" r="1.5" fill="#FACC15" />
-          <circle cx="1220" cy="56" r="4" fill="#FFFFFF" />
-          <circle cx="1220" cy="56" r="1.5" fill="#FACC15" />
-        </svg>
+        />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             {/* Left Copy */}
             <div className="lg:col-span-6 space-y-6 text-center lg:text-left z-10">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#BBF7D0] shadow-xs text-[#14532D] text-xs font-semibold">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-[#BBF7D0] shadow-xs text-[#14532D] text-xs font-semibold">
                 <Sparkles className="w-3.5 h-3.5 text-[#16A34A]" />
                 100% Free Online Booking & Scheduling
               </div>
@@ -168,7 +136,7 @@ export function LandingPage() {
                 <br /> One Platform.
               </h1>
 
-              <p className="text-base sm:text-lg text-[#374151] max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              <p className="text-base sm:text-lg text-[#1F2937] max-w-xl mx-auto lg:mx-0 leading-relaxed">
                 Make scheduling effortless. Create your personal booking page, share one link, and let
                 clients, podcast guests, and collaborators book time with you — completely free.
               </p>
@@ -181,23 +149,19 @@ export function LandingPage() {
                   </Button>
                 </Link>
                 <a href="#features" className="w-full sm:w-auto">
-                  <Button variant="outline" size="lg" className="w-full sm:w-auto rounded-full px-7 py-3.5 text-base bg-white border-[#D1FAE5]">
+                  <Button variant="outline" size="lg" className="w-full sm:w-auto rounded-full px-7 py-3.5 text-base bg-white/95 border-[#D1FAE5]">
                     Explore features
                   </Button>
                 </a>
               </div>
 
-              <p className="text-xs sm:text-sm text-[#374151] font-medium">
+              <p className="text-xs sm:text-sm text-[#1F2937] font-medium">
                 ✓ 100% Free · No credit card needed
               </p>
             </div>
 
-            {/* Right: Panda + Floating Dark-Green Header Booking Widget */}
-            <div className="lg:col-span-6 relative flex flex-col sm:flex-row items-center justify-end gap-4 z-10">
-              <div className="hidden sm:block self-end -mb-10 -mr-6 z-20">
-                <PandaMascot variant="hero" className="w-44 lg:w-52 drop-shadow-md" />
-              </div>
-
+            {/* Right: Floating Dark-Green Header Booking Widget */}
+            <div className="lg:col-span-6 relative flex items-center justify-center lg:justify-end z-10">
               <div className="w-full max-w-sm rounded-3xl bg-white border border-[#D1FAE5] shadow-[0_28px_70px_-15px_rgba(20,83,45,0.25)] overflow-hidden">
                 <div className="bg-[#14532D] text-white px-5 py-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
