@@ -110,109 +110,147 @@ export function LandingPage() {
     <div className="min-h-screen flex flex-col bg-[#F9FCFA] text-[#111827]">
       <Navbar />
 
-      {/* Centered Airy Hero */}
-      <section className="relative overflow-hidden pt-16 pb-16 sm:pt-24 sm:pb-20">
-        <div
-          className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[960px] h-[440px] rounded-full bg-gradient-to-b from-[#DCFCE7]/80 via-[#EBF9EE]/50 to-transparent blur-3xl"
+      {/* PandaReply-inspired Hero Section */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#F5FBF6] via-[#EBF7EE] to-[#DCF2DF] pt-12 pb-24 sm:pt-20 sm:pb-28 border-b border-[#CBEAD0]">
+        {/* Right-side Bamboo Stalks */}
+        <svg
+          viewBox="0 0 220 420"
+          className="pointer-events-none hidden md:block absolute right-0 top-0 h-full w-48 lg:w-56 opacity-90"
+          fill="none"
           aria-hidden="true"
-        />
+        >
+          <rect x="135" y="-10" width="16" height="440" rx="8" fill="#4ADE80" stroke="#16A34A" strokeWidth="2" />
+          <line x1="135" y1="80" x2="151" y2="80" stroke="#15803D" strokeWidth="3" />
+          <line x1="135" y1="180" x2="151" y2="180" stroke="#15803D" strokeWidth="3" />
+          <line x1="135" y1="280" x2="151" y2="280" stroke="#15803D" strokeWidth="3" />
+          <rect x="175" y="-10" width="14" height="440" rx="7" fill="#22C55E" stroke="#15803D" strokeWidth="2" />
+          <line x1="175" y1="120" x2="189" y2="120" stroke="#14532D" strokeWidth="3" />
+          <line x1="175" y1="230" x2="189" y2="230" stroke="#14532D" strokeWidth="3" />
+          <ellipse cx="110" cy="65" rx="28" ry="8" transform="rotate(-24 110 65)" fill="#22C55E" />
+          <ellipse cx="118" cy="95" rx="24" ry="7" transform="rotate(18 118 95)" fill="#16A34A" />
+          <ellipse cx="158" cy="145" rx="26" ry="7" transform="rotate(-20 158 145)" fill="#15803D" />
+          <ellipse cx="112" cy="205" rx="26" ry="7" transform="rotate(-25 112 205)" fill="#22C55E" />
+        </svg>
 
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#D1FAE5] shadow-xs text-[#15803D] text-xs font-semibold">
-            <Sparkles className="w-3.5 h-3.5" />
-            100% Free Online Booking & Scheduling
-          </div>
+        {/* Bottom Grassy Hill + White Flowers */}
+        <svg
+          viewBox="0 0 1440 90"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute bottom-0 left-0 w-full h-14 sm:h-20"
+          aria-hidden="true"
+        >
+          <path d="M0,45 Q360,5 720,40 T1440,30 L1440,90 L0,90 Z" fill="#84CC16" opacity="0.85" />
+          <path d="M0,60 Q420,25 840,55 T1440,45 L1440,90 L0,90 Z" fill="#65A30D" />
+          <circle cx="140" cy="68" r="4" fill="#FFFFFF" />
+          <circle cx="140" cy="68" r="1.5" fill="#FACC15" />
+          <circle cx="290" cy="58" r="4" fill="#FFFFFF" />
+          <circle cx="290" cy="58" r="1.5" fill="#FACC15" />
+          <circle cx="520" cy="66" r="4" fill="#FFFFFF" />
+          <circle cx="520" cy="66" r="1.5" fill="#FACC15" />
+          <circle cx="960" cy="64" r="4" fill="#FFFFFF" />
+          <circle cx="960" cy="64" r="1.5" fill="#FACC15" />
+          <circle cx="1220" cy="56" r="4" fill="#FFFFFF" />
+          <circle cx="1220" cy="56" r="1.5" fill="#FACC15" />
+        </svg>
 
-          <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-[#111827] leading-[1.06]">
-            Your Time.{' '}
-            <span className="text-[#15803D]">Your Bookings.</span>
-            <br className="hidden sm:block" /> One Platform.
-          </h1>
-
-          <p className="text-base sm:text-xl text-[#4B5563] max-w-2xl mx-auto leading-relaxed">
-            Make scheduling effortless. Create your personal booking page, share one link, and let
-            clients, podcast guests, and collaborators book time with you — completely free.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
-            <Link to="/auth/signup" className="w-full sm:w-auto">
-              <Button size="lg" className="w-full sm:w-auto rounded-full px-8 py-3.5 text-base shadow-lg shadow-[#15803D]/20">
-                Get Started Free
-                <ArrowRight className="w-4 h-4" />
-              </Button>
-            </Link>
-            <a href="#features" className="w-full sm:w-auto">
-              <Button variant="outline" size="lg" className="w-full sm:w-auto rounded-full px-7 py-3.5 text-base bg-white">
-                Explore Features
-              </Button>
-            </a>
-          </div>
-        </div>
-
-        {/* Full-Width Floating Product Showcase */}
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 mt-14">
-          <div className="rounded-3xl bg-white border border-[#E2EFE6] shadow-[0_30px_80px_-20px_rgba(21,128,61,0.16)] overflow-hidden">
-            <div className="px-5 py-3.5 bg-[#F6FBF7] border-b border-[#E2EFE6] flex items-center justify-between">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-300" />
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-300" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#22C55E]" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-10 items-center">
+            {/* Left Copy */}
+            <div className="lg:col-span-6 space-y-6 text-center lg:text-left z-10">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#BBF7D0] shadow-xs text-[#14532D] text-xs font-semibold">
+                <Sparkles className="w-3.5 h-3.5 text-[#16A34A]" />
+                100% Free Online Booking & Scheduling
               </div>
-              <span className="text-xs font-medium text-[#4B5563] bg-white px-4 py-1 rounded-full border border-[#E2EFE6]">
-                podvanta.xyz/book/you
-              </span>
-              <span className="text-xs font-semibold text-[#15803D] inline-flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#22C55E]" /> Live
-              </span>
+
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-[#0F291E] leading-[1.06]">
+                Your Time.{' '}
+                <span className="text-[#15803D]">Your Bookings.</span>
+                <br /> One Platform.
+              </h1>
+
+              <p className="text-base sm:text-lg text-[#374151] max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                Make scheduling effortless. Create your personal booking page, share one link, and let
+                clients, podcast guests, and collaborators book time with you — completely free.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-1">
+                <Link to="/auth/signup" className="w-full sm:w-auto">
+                  <Button size="lg" className="w-full sm:w-auto rounded-full bg-[#14532D] hover:bg-[#166534] px-8 py-3.5 text-base shadow-lg shadow-[#14532D]/20">
+                    Start free
+                    <ArrowRight className="w-4 h-4" />
+                  </Button>
+                </Link>
+                <a href="#features" className="w-full sm:w-auto">
+                  <Button variant="outline" size="lg" className="w-full sm:w-auto rounded-full px-7 py-3.5 text-base bg-white border-[#D1FAE5]">
+                    Explore features
+                  </Button>
+                </a>
+              </div>
+
+              <p className="text-xs sm:text-sm text-[#374151] font-medium">
+                ✓ 100% Free · No credit card needed
+              </p>
             </div>
 
-            <div className="p-6 sm:p-10 grid md:grid-cols-12 gap-8 items-center">
-              <div className="md:col-span-5 flex flex-col items-center text-center space-y-4">
-                <PandaMascot variant="hero" className="w-56 sm:w-64" />
-                <div className="flex flex-wrap justify-center gap-2 text-xs font-medium text-[#15803D]">
-                  <span className="px-3 py-1 rounded-full bg-[#EBF9EE]">No account needed</span>
-                  <span className="px-3 py-1 rounded-full bg-[#EBF9EE]">Instant confirmation</span>
-                </div>
+            {/* Right: Panda + Floating Dark-Green Header Booking Widget */}
+            <div className="lg:col-span-6 relative flex flex-col sm:flex-row items-center justify-end gap-4 z-10">
+              <div className="hidden sm:block self-end -mb-10 -mr-6 z-20">
+                <PandaMascot variant="hero" className="w-44 lg:w-52 drop-shadow-md" />
               </div>
 
-              <div className="md:col-span-7 bg-[#F6FBF7] rounded-2xl p-5 border border-[#E2EFE6] grid sm:grid-cols-12 gap-5">
-                <div className="sm:col-span-7 space-y-2.5">
-                  <div className="flex items-center justify-between text-xs font-bold text-[#111827]">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-[#15803D]" /> December 2026
-                    </span>
+              <div className="w-full max-w-sm rounded-3xl bg-white border border-[#D1FAE5] shadow-[0_28px_70px_-15px_rgba(20,83,45,0.25)] overflow-hidden">
+                <div className="bg-[#14532D] text-white px-5 py-4 flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <PandaMascot variant="avatar" className="w-9 h-9 border-0 bg-white/15 p-1" />
+                    <div>
+                      <p className="font-display font-bold text-sm">Podvanta Booking</p>
+                      <p className="text-[11px] text-green-200 flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#4ADE80]" /> Available now
+                      </p>
+                    </div>
                   </div>
-                  <div className="grid grid-cols-7 gap-1 text-center text-[11px]">
-                    {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (
-                      <span key={i} className="text-[#4B5563] font-medium py-0.5">{d}</span>
-                    ))}
-                    {[12, 13, 14, 15, 16, 17, 18].map((day) => (
-                      <span
-                        key={day}
-                        className={`py-1.5 rounded-lg font-semibold ${
-                          day === 15
-                            ? 'bg-[#15803D] text-white'
-                            : day === 14 || day === 16 || day === 17
-                              ? 'bg-white text-[#111827] border border-[#E2EFE6]'
-                              : 'text-gray-300'
-                        }`}
-                      >
-                        {day}
-                      </span>
-                    ))}
-                  </div>
+                  <span className="text-[11px] text-green-100">45 min</span>
                 </div>
 
-                <div className="sm:col-span-5 space-y-2">
-                  <p className="text-xs font-semibold text-[#4B5563]">Available Slots</p>
-                  <div className="py-2 px-3 rounded-xl bg-white border border-[#E2EFE6] text-xs font-semibold text-[#111827] text-center">
-                    10:00 AM
+                <div className="p-5 space-y-4">
+                  <div className="rounded-2xl bg-[#F6FBF7] border border-[#E2EFE6] p-3.5">
+                    <div className="flex items-center justify-between text-xs font-bold text-[#111827] mb-2">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Calendar className="w-3.5 h-3.5 text-[#15803D]" /> Select a Date
+                      </span>
+                      <span className="text-[11px] font-medium text-[#4B5563]">UTC Sync</span>
+                    </div>
+                    <div className="grid grid-cols-7 gap-1 text-center text-[11px]">
+                      {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (
+                        <span key={i} className="text-[#4B5563] font-medium">{d}</span>
+                      ))}
+                      {[12, 13, 14, 15, 16, 17, 18].map((day) => (
+                        <span
+                          key={day}
+                          className={`py-1 rounded-lg font-semibold ${
+                            day === 15
+                              ? 'bg-[#14532D] text-white'
+                              : day === 14 || day === 16 || day === 17
+                                ? 'bg-white text-[#111827] border border-[#E2EFE6]'
+                                : 'text-gray-300'
+                          }`}
+                        >
+                          {day}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <div className="py-2 px-3 rounded-xl bg-[#15803D] text-xs font-semibold text-white text-center shadow-xs">
-                    11:30 AM ✓
-                  </div>
-                  <div className="py-2 px-3 rounded-xl bg-white border border-[#E2EFE6] text-xs font-semibold text-[#111827] text-center">
-                    2:00 PM
+
+                  <div className="space-y-2">
+                    <p className="text-xs font-semibold text-[#4B5563]">Pick a time</p>
+                    <div className="grid grid-cols-2 gap-2">
+                      <div className="py-2 rounded-xl bg-[#F6FBF7] border border-[#E2EFE6] text-xs font-semibold text-[#111827] text-center">
+                        10:00 AM
+                      </div>
+                      <div className="py-2 rounded-xl bg-[#14532D] text-xs font-semibold text-white text-center shadow-xs">
+                        11:30 AM ✓
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
