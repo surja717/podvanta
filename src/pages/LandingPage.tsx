@@ -113,18 +113,18 @@ export function LandingPage() {
 
       {/* PandaReply-inspired Hero Section */}
       <section
-        className="relative overflow-hidden bg-[#F5FBF6] bg-cover bg-bottom pt-14 pb-28 sm:pt-20 sm:pb-36 border-b border-[#CBEAD0]"
+        className="relative overflow-hidden bg-[#F5FBF6] bg-cover bg-[position:42%_bottom] lg:bg-[position:46%_bottom] pt-14 pb-28 sm:pt-20 sm:pb-36 border-b border-[#CBEAD0]"
         style={{ backgroundImage: `url(${heroPandaBg})` }}
       >
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F5FBF6]/85 via-[#F5FBF6]/30 to-transparent lg:via-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F5FBF6]/85 via-[#F5FBF6]/20 to-transparent lg:via-transparent"
           aria-hidden="true"
         />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             {/* Left Copy */}
-            <div className="lg:col-span-6 space-y-6 text-center lg:text-left z-10">
+            <div className="lg:col-span-5 space-y-6 text-center lg:text-left z-10">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-[#BBF7D0] shadow-xs text-[#14532D] text-xs font-semibold">
                 <Sparkles className="w-3.5 h-3.5 text-[#16A34A]" />
                 100% Free Online Booking & Scheduling
@@ -161,8 +161,8 @@ export function LandingPage() {
             </div>
 
             {/* Right: Floating Dark-Green Header Booking Widget */}
-            <div className="lg:col-span-6 relative flex items-center justify-center lg:justify-end z-10">
-              <div className="w-full max-w-sm rounded-3xl bg-white border border-[#D1FAE5] shadow-[0_28px_70px_-15px_rgba(20,83,45,0.25)] overflow-hidden">
+            <div className="lg:col-span-7 relative flex items-center justify-center lg:justify-end z-10">
+              <div className="w-full max-w-[330px] rounded-3xl bg-white border border-[#D1FAE5] shadow-[0_28px_70px_-15px_rgba(20,83,45,0.25)] overflow-hidden">
                 <div className="bg-[#14532D] text-white px-5 py-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <PandaMascot variant="avatar" className="w-9 h-9 border-0 bg-white/15 p-1" />
