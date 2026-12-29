@@ -1,225 +1,493 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Check, Clock, AlertCircle, Plus, Trash2 } from 'lucide-react'
+import {
+  AlertCircle,
+  Check,
+  Cloud,
+  CloudOff,
+  Loader2,
+  RotateCcw,
+  UploadCloud,
+} from 'lucide-react'
 import { DashboardLayout } from '../components/DashboardLayout'
 import { Card } from '../components/ui/Card'
 import { Button } from '../components/ui/Button'
+import { WeeklyScheduleSection } from '../components/availability/WeeklyScheduleSection'
+import { SpecificDateOverridesSection } from '../components/availability/SpecificDateOverridesSection'
+import { BookingSettingsSection } from '../components/availability/BookingSettingsSection'
 import { useAuth } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
+import {
+  deserializeWeeklyRules,
+  emptyWeeklySchedule,
+  normalizeSnapshot,
+  serializeWeeklyRules,
+  snapshotsEqual,
+  validateDateOverrides,
+  validateWeeklySchedule,
+} from '../lib/availabilityUtils'
+import type {
+  AutosaveStatus,
+  AvailabilitySnapshot,
+  DateOverride,
+  PodcastOption,
+} from '../types/availability'
 
-interface TimeInterval {
-  start_time: string
-  end_time: string
-}
+const AUTOSAVE_DEBOUNCE_MS = 650
 
-const WEEKDAYS = [
-  { label: 'Sunday', short: 'Sun', value: 0 },
-  { label: 'Monday', short: 'Mon', value: 1 },
-  { label: 'Tuesday', short: 'Tue', value: 2 },
-  { label: 'Wednesday', short: 'Wed', value: 3 },
-  { label: 'Thursday', short: 'Thu', value: 4 },
-  { label: 'Friday', short: 'Fri', value: 5 },
-  { label: 'Saturday', short: 'Sat', value: 6 },
-]
-
-function emptySchedule(): Record<number, TimeInterval[]> {
-  return { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] }
+function defaultSnapshot(): AvailabilitySnapshot {
+  return {
+    duration_minutes: 45,
+    notice_hours: 24,
+    buffer_minutes: 15,
+    weekly_rules: emptyWeeklySchedule(),
+    exceptions: [],
+  }
 }
 
 export function AvailabilityPage() {
   const { user } = useAuth()
-  const [podcastId, setPodcastId] = useState<string | null>(null)
-  const [intervalsByDay, setIntervalsByDay] = useState<Record<number, TimeInterval[]>>(emptySchedule)
-  const [duration, setDuration] = useState('45')
-  const [notice, setNotice] = useState('24')
-  const [buffer, setBuffer] = useState('15')
+  const [podcasts, setPodcasts] = useState<PodcastOption[]>([])
+  const [selectedPodcastId, setSelectedPodcastId] = useState<string | null>(null)
+
+  const [draft, setDraft] = useState<AvailabilitySnapshot>(defaultSnapshot)
+  const [published, setPublished] = useState<AvailabilitySnapshot>(defaultSnapshot)
+
   const [loading, setLoading] = useState(true)
-  const [saving, setSaving] = useState(false)
-  const [saved, setSaved] = useState(false)
+  const [autosaveStatus, setAutosaveStatus] = useState<AutosaveStatus>('idle')
+  const [publishing, setPublishing] = useState(false)
+  const [publishSuccess, setPublishSuccess] = useState(false)
+  const [discarding, setDiscarding] = useState(false)
+  const [confirmDiscard, setConfirmDiscard] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  // Monotonic revision counter to prevent stale autosave responses from overwriting newer drafts
+  const revisionRef = useRef(0)
+  const debounceTimerRef = useRef<number | null>(null)
+  const isHydratingRef = useRef(false)
+
+  // Load podcasts for the authenticated host
   useEffect(() => {
     let active = true
-    async function loadAvailability() {
+    async function loadPodcasts() {
       if (!user) return
       setLoading(true)
       setError(null)
 
-      const { data: podcast, error: podErr } = await supabase
+      const { data, error: podErr } = await supabase
         .from('podcasts')
-        .select('id, duration_minutes, notice_hours, buffer_minutes')
+        .select('id, title, slug, duration_minutes, notice_hours, buffer_minutes')
         .eq('host_id', user.id)
-        .limit(1)
-        .maybeSingle()
+        .order('created_at', { ascending: true })
 
       if (!active) return
       if (podErr) {
-        setError('Unable to load availability settings.')
+        setError('Unable to load your podcasts.')
         setLoading(false)
         return
       }
 
-      if (!podcast) {
-        setPodcastId(null)
-        setLoading(false)
-        return
-      }
-
-      setPodcastId(podcast.id)
-      setDuration(String(podcast.duration_minutes))
-      setNotice(String(podcast.notice_hours))
-      setBuffer(String(podcast.buffer_minutes))
-
-      const { data: rules, error: rulesErr } = await supabase
-        .from('availability_rules')
-        .select('weekday, start_time, end_time, is_active')
-        .eq('podcast_id', podcast.id)
-        .eq('is_active', true)
-        .order('start_time', { ascending: true })
-
-      if (!active) return
-      if (rulesErr) {
-        setError('Unable to load availability rules.')
+      const list = (data || []) as PodcastOption[]
+      setPodcasts(list)
+      if (list.length > 0) {
+        setSelectedPodcastId((prev) =>
+          prev && list.some((p) => p.id === prev) ? prev : list[0].id
+        )
       } else {
-        const next = emptySchedule()
-        for (const r of rules || []) {
-          next[r.weekday] = [
-            ...(next[r.weekday] || []),
-            {
-              start_time: String(r.start_time).slice(0, 5),
-              end_time: String(r.end_time).slice(0, 5),
-            },
-          ]
-        }
-        setIntervalsByDay(next)
+        setSelectedPodcastId(null)
+        setLoading(false)
       }
-
-      setLoading(false)
     }
 
-    loadAvailability()
+    loadPodcasts()
     return () => {
       active = false
     }
   }, [user])
 
-  const handleAddInterval = (day: number) => {
-    setError(null)
-    setIntervalsByDay((prev) => ({
-      ...prev,
-      [day]: [...(prev[day] || []), { start_time: '09:00', end_time: '12:00' }],
-    }))
-  }
+  // Load published availability + any existing draft for the selected podcast
+  useEffect(() => {
+    let active = true
+    async function loadPodcastAvailability() {
+      if (!user || !selectedPodcastId) return
+      const pod = podcasts.find((p) => p.id === selectedPodcastId)
+      if (!pod) return
 
-  const handleRemoveInterval = (day: number, index: number) => {
-    setError(null)
-    setIntervalsByDay((prev) => ({
-      ...prev,
-      [day]: prev[day].filter((_, i) => i !== index),
-    }))
-  }
+      setLoading(true)
+      setError(null)
+      setPublishSuccess(false)
+      setConfirmDiscard(false)
+      isHydratingRef.current = true
 
-  const handleUpdateInterval = (
-    day: number,
-    index: number,
-    field: 'start_time' | 'end_time',
-    value: string
-  ) => {
-    setError(null)
-    setIntervalsByDay((prev) => ({
-      ...prev,
-      [day]: prev[day].map((item, i) => (i === index ? { ...item, [field]: value } : item)),
-    }))
-  }
+      const [rulesRes, excRes, draftRes] = await Promise.all([
+        supabase
+          .from('availability_rules')
+          .select('weekday, start_time, end_time, is_active')
+          .eq('podcast_id', pod.id)
+          .eq('is_active', true)
+          .order('start_time', { ascending: true }),
+        supabase
+          .from('availability_exceptions')
+          .select('exception_date, is_available, custom_slots')
+          .eq('podcast_id', pod.id)
+          .order('exception_date', { ascending: true }),
+        supabase
+          .from('availability_drafts')
+          .select(
+            'duration_minutes, notice_hours, buffer_minutes, weekly_rules, exceptions, revision'
+          )
+          .eq('podcast_id', pod.id)
+          .eq('host_id', user.id)
+          .maybeSingle(),
+      ])
 
-  const validateIntervals = (): string | null => {
-    for (const day of WEEKDAYS) {
-      const list = intervalsByDay[day.value] || []
-      for (const item of list) {
-        if (!item.start_time || !item.end_time) {
-          return `${day.label}: Start and end times are required.`
-        }
-        if (item.end_time <= item.start_time) {
-          return `${day.label}: End time (${item.end_time}) must be later than start time (${item.start_time}).`
-        }
+      if (!active) return
+
+      if (rulesRes.error || excRes.error) {
+        setError('Unable to load published availability.')
+        isHydratingRef.current = false
+        setLoading(false)
+        return
       }
 
-      const sorted = [...list].sort((a, b) => a.start_time.localeCompare(b.start_time))
-      for (let i = 1; i < sorted.length; i++) {
-        if (sorted[i].start_time === sorted[i - 1].start_time && sorted[i].end_time === sorted[i - 1].end_time) {
-          return `${day.label}: Duplicate interval ${sorted[i].start_time}–${sorted[i].end_time}.`
-        }
-        if (sorted[i].start_time < sorted[i - 1].end_time) {
-          return `${day.label}: Intervals ${sorted[i - 1].start_time}–${sorted[i - 1].end_time} and ${sorted[i].start_time}–${sorted[i].end_time} overlap.`
-        }
+      const publishedSnap = normalizeSnapshot({
+        duration_minutes: pod.duration_minutes,
+        notice_hours: pod.notice_hours,
+        buffer_minutes: pod.buffer_minutes,
+        weekly_rules: deserializeWeeklyRules(rulesRes.data || []),
+        exceptions: ((excRes.data || []) as DateOverride[]).map((e) => ({
+          exception_date: String(e.exception_date),
+          is_available: Boolean(e.is_available),
+          custom_slots: Array.isArray(e.custom_slots) ? e.custom_slots : [],
+        })),
+      })
+
+      setPublished(publishedSnap)
+
+      if (draftRes.data && !draftRes.error) {
+        const d = draftRes.data
+        const draftSnap = normalizeSnapshot({
+          duration_minutes: d.duration_minutes,
+          notice_hours: d.notice_hours,
+          buffer_minutes: d.buffer_minutes,
+          weekly_rules: deserializeWeeklyRules(
+            Array.isArray(d.weekly_rules) ? d.weekly_rules : []
+          ),
+          exceptions: Array.isArray(d.exceptions) ? d.exceptions : [],
+        })
+        revisionRef.current = Number(d.revision || 1)
+        setDraft(draftSnap)
+        setAutosaveStatus('saved')
+      } else {
+        revisionRef.current = 0
+        setDraft(publishedSnap)
+        setAutosaveStatus('idle')
+      }
+
+      isHydratingRef.current = false
+      setLoading(false)
+    }
+
+    loadPodcastAvailability()
+    return () => {
+      active = false
+    }
+  }, [user, selectedPodcastId, podcasts])
+
+  const persistDraft = useCallback(
+    async (snapshotToSave: AvailabilitySnapshot, targetRevision: number) => {
+      if (!user || !selectedPodcastId) return
+
+      setAutosaveStatus('saving')
+
+      const payload = {
+        podcast_id: selectedPodcastId,
+        host_id: user.id,
+        duration_minutes: snapshotToSave.duration_minutes,
+        notice_hours: snapshotToSave.notice_hours,
+        buffer_minutes: snapshotToSave.buffer_minutes,
+        weekly_rules: serializeWeeklyRules(snapshotToSave.weekly_rules),
+        exceptions: snapshotToSave.exceptions,
+        revision: targetRevision,
+        updated_at: new Date().toISOString(),
+      }
+
+      const { error: upsertErr } = await supabase
+        .from('availability_drafts')
+        .upsert(payload, { onConflict: 'podcast_id' })
+
+      // Ignore stale response if a newer revision has already been queued
+      if (targetRevision !== revisionRef.current) return
+
+      if (upsertErr) {
+        setAutosaveStatus('error')
+      } else {
+        setAutosaveStatus('saved')
+      }
+    },
+    [user, selectedPodcastId]
+  )
+
+  const scheduleAutosave = useCallback(
+    (nextSnapshot: AvailabilitySnapshot) => {
+      if (isHydratingRef.current || !selectedPodcastId || !user) return
+
+      if (debounceTimerRef.current) {
+        window.clearTimeout(debounceTimerRef.current)
+      }
+
+      revisionRef.current += 1
+      const targetRev = revisionRef.current
+      setAutosaveStatus('saving')
+
+      debounceTimerRef.current = window.setTimeout(() => {
+        persistDraft(nextSnapshot, targetRev)
+      }, AUTOSAVE_DEBOUNCE_MS)
+    },
+    [persistDraft, selectedPodcastId, user]
+  )
+
+  useEffect(() => {
+    return () => {
+      if (debounceTimerRef.current) {
+        window.clearTimeout(debounceTimerRef.current)
       }
     }
-    return null
+  }, [])
+
+  const updateDraft = (updater: (prev: AvailabilitySnapshot) => AvailabilitySnapshot) => {
+    setError(null)
+    setPublishSuccess(false)
+    setDraft((prev) => {
+      const next = updater(prev)
+      scheduleAutosave(next)
+      return next
+    })
   }
 
-  const handleSave = async () => {
-    if (!podcastId || saving) return
-    setError(null)
+  const hasUnpublishedChanges = useMemo(
+    () => !snapshotsEqual(draft, published),
+    [draft, published]
+  )
 
-    const validationError = validateIntervals()
-    if (validationError) {
-      setError(validationError)
+  const weeklyValidation = useMemo(
+    () => validateWeeklySchedule(draft.weekly_rules),
+    [draft.weekly_rules]
+  )
+
+  const overridesValidation = useMemo(
+    () => validateDateOverrides(draft.exceptions),
+    [draft.exceptions]
+  )
+
+  const handlePublish = async () => {
+    if (!selectedPodcastId || publishing) return
+    setError(null)
+    setPublishSuccess(false)
+
+    if (!weeklyValidation.valid) {
+      setError(weeklyValidation.firstError || 'Fix weekly schedule errors before publishing.')
+      return
+    }
+    if (!overridesValidation.valid) {
+      setError(
+        overridesValidation.firstError || 'Fix date override errors before publishing.'
+      )
       return
     }
 
-    setSaving(true)
+    if (debounceTimerRef.current) {
+      window.clearTimeout(debounceTimerRef.current)
+    }
 
-    const rulesPayload = WEEKDAYS.flatMap((day) =>
-      (intervalsByDay[day.value] || []).map((interval) => ({
-        weekday: day.value,
-        start_time: interval.start_time,
-        end_time: interval.end_time,
-      }))
-    )
+    setPublishing(true)
+    const normalized = normalizeSnapshot(draft)
 
-    const { error: rpcErr } = await supabase.rpc('save_podcast_availability', {
-      p_podcast_id: podcastId,
-      p_duration_minutes: Number(duration),
-      p_notice_hours: Number(notice),
-      p_buffer_minutes: Number(buffer),
-      p_rules: rulesPayload,
+    const { error: rpcErr } = await supabase.rpc('publish_podcast_availability_v2', {
+      p_podcast_id: selectedPodcastId,
+      p_duration_minutes: normalized.duration_minutes,
+      p_notice_hours: normalized.notice_hours,
+      p_buffer_minutes: normalized.buffer_minutes,
+      p_rules: serializeWeeklyRules(normalized.weekly_rules),
+      p_exceptions: normalized.exceptions,
     })
 
-    setSaving(false)
+    setPublishing(false)
 
     if (rpcErr) {
-      setError(rpcErr.message || 'Unable to save availability.')
+      setError(rpcErr.message || 'Unable to publish availability. Please try again.')
       return
     }
 
-    setSaved(true)
-    setTimeout(() => setSaved(false), 2000)
+    setPublished(normalized)
+    setDraft(normalized)
+    setAutosaveStatus('idle')
+    setPublishSuccess(true)
+    setTimeout(() => setPublishSuccess(false), 3000)
+  }
+
+  const handleDiscardDraft = async () => {
+    if (!user || !selectedPodcastId || discarding) return
+    if (debounceTimerRef.current) {
+      window.clearTimeout(debounceTimerRef.current)
+    }
+
+    setDiscarding(true)
+    setError(null)
+
+    const { error: delErr } = await supabase
+      .from('availability_drafts')
+      .delete()
+      .eq('podcast_id', selectedPodcastId)
+      .eq('host_id', user.id)
+
+    setDiscarding(false)
+    setConfirmDiscard(false)
+
+    if (delErr) {
+      setError('Unable to discard draft. Please try again.')
+      return
+    }
+
+    revisionRef.current += 1
+    setDraft(published)
+    setAutosaveStatus('idle')
   }
 
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        {/* Header + Podcast Switcher + Publish Controls */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111827]">
-              Set Your Availability
+              Availability 2.0
             </h1>
             <p className="text-sm text-[#4B5563] mt-1">
-              Add one or more booking intervals for each weekday.
+              Changes autosave as a private draft. Publish when you&apos;re ready for guests to book.
             </p>
           </div>
-          {podcastId && (
-            <Button onClick={handleSave} disabled={saving}>
-              {saved ? <Check className="w-4 h-4" /> : null}
-              {saving ? 'Saving...' : saved ? 'Changes Saved!' : 'Save Changes'}
-            </Button>
+
+          {podcasts.length > 1 && (
+            <div className="flex items-center gap-2">
+              <label className="text-xs font-semibold text-[#4B5563]">Podcast:</label>
+              <select
+                value={selectedPodcastId || ''}
+                onChange={(e) => setSelectedPodcastId(e.target.value)}
+                className="px-3.5 py-2 rounded-xl border border-[#E5E7EB] bg-white text-sm font-medium text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
+              >
+                {podcasts.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.title}
+                  </option>
+                ))}
+              </select>
+            </div>
           )}
         </div>
+
+        {/* Draft / Publish Status Bar */}
+        {!loading && selectedPodcastId && (
+          <Card className="p-4 sm:p-5 bg-[#F0FDF4]/70 border-[#BBF7D0]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-3">
+                {/* Autosave indicator */}
+                {autosaveStatus === 'saving' && (
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#374151]">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#22C55E]" />
+                    Saving...
+                  </span>
+                )}
+                {autosaveStatus === 'saved' && (
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#15803D]">
+                    <Cloud className="w-3.5 h-3.5" />
+                    Draft saved
+                  </span>
+                )}
+                {autosaveStatus === 'error' && (
+                  <button
+                    type="button"
+                    onClick={() => persistDraft(draft, revisionRef.current)}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 hover:underline cursor-pointer"
+                  >
+                    <CloudOff className="w-3.5 h-3.5" />
+                    Save failed — Retry
+                  </button>
+                )}
+
+                {/* Pending / Published badge */}
+                {hasUnpublishedChanges ? (
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">
+                    Unpublished changes
+                  </span>
+                ) : (
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white text-[#15803D] border border-[#BBF7D0]">
+                    Live &amp; up to date
+                  </span>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                {hasUnpublishedChanges && !confirmDiscard && (
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => setConfirmDiscard(true)}
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    Discard Draft
+                  </Button>
+                )}
+
+                {confirmDiscard && (
+                  <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-red-200">
+                    <span className="text-xs font-medium text-red-700">
+                      Revert to published?
+                    </span>
+                    <button
+                      type="button"
+                      disabled={discarding}
+                      onClick={handleDiscardDraft}
+                      className="text-xs font-bold text-red-600 hover:underline cursor-pointer"
+                    >
+                      {discarding ? 'Discarding...' : 'Yes, discard'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDiscard(false)}
+                      className="text-xs font-medium text-[#4B5563] hover:underline cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                )}
+
+                <Button
+                  type="button"
+                  onClick={handlePublish}
+                  disabled={publishing}
+                >
+                  {publishSuccess ? (
+                    <Check className="w-4 h-4" />
+                  ) : (
+                    <UploadCloud className="w-4 h-4" />
+                  )}
+                  {publishing
+                    ? 'Publishing...'
+                    : publishSuccess
+                      ? 'Published!'
+                      : 'Save & Publish'}
+                </Button>
+              </div>
+            </div>
+          </Card>
+        )}
 
         {error && (
           <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700 flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
-            {error}
+            <span>{error}</span>
           </div>
         )}
 
@@ -227,7 +495,7 @@ export function AvailabilityPage() {
           <div className="py-12 flex justify-center">
             <div className="w-7 h-7 rounded-full border-3 border-[#22C55E] border-t-transparent animate-spin" />
           </div>
-        ) : !podcastId ? (
+        ) : !selectedPodcastId ? (
           <Card className="p-8 text-center space-y-4">
             <p className="text-sm text-[#4B5563]">
               Create your podcast profile first before configuring availability.
@@ -238,128 +506,34 @@ export function AvailabilityPage() {
           </Card>
         ) : (
           <div className="grid lg:grid-cols-12 gap-6 items-start">
-            <Card className="lg:col-span-7 p-6 space-y-4">
-              <div>
-                <h2 className="font-display text-lg font-bold text-[#111827]">
-                  Weekly Availability Intervals
-                </h2>
-                <p className="text-xs text-[#4B5563] mt-1">
-                  Configure multiple time windows per day (e.g. 09:00–12:00 and 15:00–17:00).
-                </p>
-              </div>
+            <div className="lg:col-span-8 space-y-6">
+              <WeeklyScheduleSection
+                schedule={draft.weekly_rules}
+                errorsByDay={weeklyValidation.errorsByDay}
+                onChange={(weekly_rules) =>
+                  updateDraft((prev) => ({ ...prev, weekly_rules }))
+                }
+              />
 
-              <div className="divide-y divide-[#E2EFE6]">
-                {WEEKDAYS.map((day) => {
-                  const list = intervalsByDay[day.value] || []
-                  return (
-                    <div key={day.value} className="py-4 first:pt-2 last:pb-0 space-y-2.5">
-                      <div className="flex items-center justify-between">
-                        <span className="font-semibold text-sm text-[#111827]">{day.label}</span>
-                        <Button
-                          type="button"
-                          variant="secondary"
-                          size="sm"
-                          onClick={() => handleAddInterval(day.value)}
-                        >
-                          <Plus className="w-3.5 h-3.5" />
-                          Add Interval
-                        </Button>
-                      </div>
+              <SpecificDateOverridesSection
+                overrides={draft.exceptions}
+                errorsByDate={overridesValidation.errorsByDate}
+                onChange={(exceptions) =>
+                  updateDraft((prev) => ({ ...prev, exceptions }))
+                }
+              />
+            </div>
 
-                      {list.length === 0 ? (
-                        <p className="text-xs text-[#4B5563]">Unavailable</p>
-                      ) : (
-                        <div className="space-y-2">
-                          {list.map((interval, idx) => (
-                            <div key={idx} className="flex items-center gap-2">
-                              <input
-                                type="time"
-                                value={interval.start_time}
-                                onChange={(e) =>
-                                  handleUpdateInterval(day.value, idx, 'start_time', e.target.value)
-                                }
-                                className="px-3 py-1.5 rounded-xl border border-[#E2EFE6] text-sm bg-white"
-                              />
-                              <span className="text-xs text-[#4B5563]">to</span>
-                              <input
-                                type="time"
-                                value={interval.end_time}
-                                onChange={(e) =>
-                                  handleUpdateInterval(day.value, idx, 'end_time', e.target.value)
-                                }
-                                className="px-3 py-1.5 rounded-xl border border-[#E2EFE6] text-sm bg-white"
-                              />
-                              <button
-                                type="button"
-                                onClick={() => handleRemoveInterval(day.value, idx)}
-                                aria-label={`Remove ${day.label} interval`}
-                                className="p-1.5 rounded-lg text-red-600 hover:bg-red-50 cursor-pointer"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  )
-                })}
-              </div>
-            </Card>
-
-            <Card className="lg:col-span-5 p-6 space-y-4">
-              <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#15803D]" />
-                <h2 className="font-display text-lg font-bold text-[#111827]">Booking Rules</h2>
-              </div>
-
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-xs font-medium text-[#4B5563] mb-1.5">
-                    Meeting Duration
-                  </label>
-                  <select
-                    value={duration}
-                    onChange={(e) => setDuration(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#E2EFE6] text-sm bg-white"
-                  >
-                    <option value="30">30 mins</option>
-                    <option value="45">45 mins</option>
-                    <option value="60">60 mins</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-[#4B5563] mb-1.5">
-                    Booking Notice
-                  </label>
-                  <select
-                    value={notice}
-                    onChange={(e) => setNotice(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#E2EFE6] text-sm bg-white"
-                  >
-                    <option value="12">12 hours</option>
-                    <option value="24">24 hours</option>
-                    <option value="48">48 hours</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-[#4B5563] mb-1.5">
-                    Buffer Time
-                  </label>
-                  <select
-                    value={buffer}
-                    onChange={(e) => setBuffer(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#E2EFE6] text-sm bg-white"
-                  >
-                    <option value="0">No buffer</option>
-                    <option value="15">15 mins</option>
-                    <option value="30">30 mins</option>
-                  </select>
-                </div>
-              </div>
-            </Card>
+            <div className="lg:col-span-4 space-y-6">
+              <BookingSettingsSection
+                durationMinutes={draft.duration_minutes}
+                noticeHours={draft.notice_hours}
+                bufferMinutes={draft.buffer_minutes}
+                onChange={(patch) =>
+                  updateDraft((prev) => ({ ...prev, ...patch }))
+                }
+              />
+            </div>
           </div>
         )}
       </div>
