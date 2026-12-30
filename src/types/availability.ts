@@ -23,7 +23,7 @@ export type AutosaveStatus = 'idle' | 'saving' | 'saved' | 'error'
 
 export interface PodcastOption {
   id: string
-  title: string
+  name: string
   slug: string
   duration_minutes: number
   notice_hours: number
