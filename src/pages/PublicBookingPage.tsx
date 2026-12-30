@@ -13,6 +13,7 @@ import { PandaMascot } from '../components/PandaMascot'
 import { Card } from '../components/ui/Card'
 import { Button } from '../components/ui/Button'
 import { supabase } from '../lib/supabase'
+import { getAllTimezones } from '../lib/timezones'
 
 interface PublicPodcast {
   id: string
@@ -36,14 +37,6 @@ interface AvailableSlot {
   end_time_utc: string
 }
 
-const COMMON_TIMEZONES = [
-  'Asia/Kolkata',
-  'America/New_York',
-  'America/Los_Angeles',
-  'Europe/London',
-  'UTC',
-]
-
 function toYYYYMMDD(date: Date): string {
   const y = date.getFullYear()
   const m = String(date.getMonth() + 1).padStart(2, '0')
@@ -63,11 +56,7 @@ export function PublicBookingPage() {
     }
   }, [])
 
-  const timezoneOptions = useMemo(() => {
-    return COMMON_TIMEZONES.includes(browserTz)
-      ? COMMON_TIMEZONES
-      : [browserTz, ...COMMON_TIMEZONES]
-  }, [browserTz])
+  const timezoneOptions = useMemo(() => getAllTimezones(browserTz), [browserTz])
 
   const today = useMemo(() => {
     const now = new Date()
