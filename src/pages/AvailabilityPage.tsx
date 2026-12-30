@@ -76,7 +76,7 @@ export function AvailabilityPage() {
 
       const { data, error: podErr } = await supabase
         .from('podcasts')
-        .select('id, title, slug, duration_minutes, notice_hours, buffer_minutes')
+        .select('id, name, slug, duration_minutes, notice_hours, buffer_minutes')
         .eq('host_id', user.id)
         .order('created_at', { ascending: true })
 
@@ -378,7 +378,7 @@ export function AvailabilityPage() {
               >
                 {podcasts.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.title}
+                    {p.name}
                   </option>
                 ))}
               </select>
