@@ -263,4 +263,103 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: 'free-online-booking-system-no-credit-card',
+    title: 'Free Online Booking System With No Credit Card Required (2026)',
+    description:
+      'Start accepting appointments, client calls, and podcast guest bookings in minutes with a 100% free online booking system—no credit card needed.',
+    category: 'Guides',
+    readTime: '4 min read',
+    publishedAt: 'Dec 31, 2026',
+    sections: [
+      {
+        heading: 'Why free trials with credit cards hurt solo creators',
+        paragraphs: [
+          'Most scheduling tools ask for a credit card upfront or lock basic features after 7–14 days.',
+          'Podvanta gives you a complete, ready-to-share booking page for $0 with no credit card required.',
+        ],
+      },
+      {
+        heading: 'What is included out of the box',
+        paragraphs: [
+          'You get custom booking URLs, weekly availability intervals, date-specific overrides, buffer times, automatic timezone conversion, and instant email notifications.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'savvycal-calcom-calendly-free-alternative',
+    title: 'SavvyCal & Cal.com vs Podvanta: Simple Free Scheduling Compared',
+    description:
+      'Comparing popular scheduling tools for solo founders, podcasters, and consultants who want a fast, clutter-free booking page.',
+    category: 'Comparisons',
+    readTime: '4 min read',
+    publishedAt: 'Dec 31, 2026',
+    sections: [
+      {
+        heading: 'Simplicity wins for solo hosts',
+        paragraphs: [
+          'Enterprise scheduling platforms often require complex team setups and multi-step onboarding.',
+          'Podvanta focuses on one thing: giving you a clean, fast booking page you can share in 2 minutes.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'how-to-avoid-double-booking-appointments',
+    title: 'How to Prevent Double Bookings and Back-to-Back Meeting Burnout',
+    description:
+      'Learn how database-level slot locking, buffer times, and minimum booking notice protect your calendar automatically.',
+    category: 'Productivity',
+    readTime: '3 min read',
+    publishedAt: 'Dec 31, 2026',
+    sections: [
+      {
+        heading: 'Use buffer times between every session',
+        paragraphs: [
+          'Adding a 15- or 30-minute buffer after every call gives you time to take notes, grab water, and prepare for the next conversation.',
+        ],
+      },
+      {
+        heading: 'Set a minimum booking notice',
+        paragraphs: [
+          'Requiring 12, 24, or 48 hours of advance notice prevents surprise last-minute bookings from disrupting your day.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'booking-link-for-instagram-youtube-bio',
+    title: 'How to Add a Free Booking Link to Your Instagram, X & YouTube Bio',
+    description:
+      'Turn profile visitors into booked discovery calls, collaborations, and podcast guests with one clean booking URL.',
+    category: 'Creators',
+    readTime: '3 min read',
+    publishedAt: 'Dec 31, 2026',
+    sections: [
+      {
+        heading: 'Make it effortless for people to book you',
+        paragraphs: [
+          'Instead of asking followers or sponsors to DM you, place your podvanta.xyz/book/your-name link directly in your bio.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'best-podcast-interview-scheduling-workflow',
+    title: 'The Complete Podcast Interview Scheduling Workflow (2026 Guide)',
+    description:
+      'A step-by-step workflow for podcast hosts to automate guest intake, timezone matching, and interview confirmations.',
+    category: 'Podcasting',
+    readTime: '5 min read',
+    publishedAt: 'Dec 31, 2026',
+    sections: [
+      {
+        heading: 'Automate the entire pre-interview loop',
+        paragraphs: [
+          'Share your Podvanta link, let guests pick a slot in their timezone, collect their topic and short bio automatically, and approve with one click.',
+        ],
+      },
+    ],
+  },
 ]
