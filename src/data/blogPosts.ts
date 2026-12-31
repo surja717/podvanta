@@ -362,4 +362,89 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: 'free-meeting-scheduler-no-signup-for-guests',
+    title: 'Free Meeting Scheduler Where Guests Don’t Need to Sign Up (2026)',
+    description:
+      'Let clients, guests, and collaborators book meetings in 30 seconds without creating an account or downloading an app.',
+    category: 'Productivity',
+    readTime: '3 min read',
+    publishedAt: 'Dec 31, 2026',
+    sections: [
+      {
+        heading: 'Remove login friction from your booking flow',
+        paragraphs: [
+          'Every extra step costs conversions. With Podvanta, invitees simply open your link, select a time in their local timezone, and confirm.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'free-doodle-tidycal-alternative',
+    title: 'Best Free Doodle & TidyCal Alternative for Solo Creators (2026)',
+    description:
+      'Compare Podvanta with Doodle and TidyCal—get custom booking pages, buffer times, and approval controls for $0.',
+    category: 'Comparisons',
+    readTime: '4 min read',
+    publishedAt: 'Dec 31, 2026',
+    sections: [
+      {
+        heading: 'Why pay for basic scheduling links?',
+        paragraphs: [
+          'Podvanta gives solo founders, freelancers, and hosts a modern, mobile-friendly booking page at $0 forever.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'youtube-creator-collaboration-booking-page',
+    title: 'How YouTubers & Creators Schedule Collabs and Sponsor Calls',
+    description:
+      'Keep your inbox clean by sending brands, sponsors, and fellow creators a dedicated collaboration booking link.',
+    category: 'Creators',
+    readTime: '3 min read',
+    publishedAt: 'Dec 31, 2026',
+    sections: [
+      {
+        heading: 'Look professional to sponsors and brands',
+        paragraphs: [
+          'A custom Podvanta link with your channel bio and clear call durations makes brand discovery calls effortless.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'free-consultation-booking-page-lawyers-advisors',
+    title: 'Free Consultation Booking Page for Advisors, Agencies & Agencies',
+    description:
+      'Accept 1-on-1 client consultations online with custom intake questions, minimum notice, and host approval.',
+    category: 'Business',
+    readTime: '4 min read',
+    publishedAt: 'Dec 31, 2026',
+    sections: [
+      {
+        heading: 'Screen inquiries before they hit your calendar',
+        paragraphs: [
+          'Enable booking approval in Podvanta so you can review every client’s topic and website before confirming.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'mobile-friendly-booking-page-setup',
+    title: 'How to Set Up a Mobile-Friendly Online Booking Page in 2026',
+    description:
+      'Over 60% of invitees book from their phone. Learn how Podvanta delivers a fast, responsive booking experience on every device.',
+    category: 'Guides',
+    readTime: '3 min read',
+    publishedAt: 'Dec 31, 2026',
+    sections: [
+      {
+        heading: 'Fast, clean, and responsive by default',
+        paragraphs: [
+          'Podvanta’s booking pages load fast on mobile, automatically detect the visitor’s timezone, and require zero account creation.',
+        ],
+      },
+    ],
+  },
 ]
