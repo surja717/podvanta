@@ -107,8 +107,8 @@ export function AboutPage() {
                   verification and fee model works? Reach out anytime.
                 </p>
                 <p className="mt-4 text-sm font-semibold text-[#15803D]">
-                  <a href="mailto:help@podvanta.xyz" className="hover:underline">
-                    help@podvanta.xyz
+                  <a href="mailto:surjasarkar304@gmail.com" className="hover:underline">
+                    surjasarkar304@gmail.com
                   </a>
                 </p>
               </div>

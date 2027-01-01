@@ -70,7 +70,7 @@ export function ForPodcastersPage() {
 
     if (dbErr) {
       setError(
-        'We could not save your inquiry right now. Please try again or email us directly at help@podvanta.xyz.'
+        'We could not save your inquiry right now. Please try again or email us directly at surjasarkar304@gmail.com.'
       )
       return
     }

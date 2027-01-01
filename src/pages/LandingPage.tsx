@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Mic,
   Scissors,
-  Play,
   Share2,
   ShieldCheck,
   BarChart3,
@@ -199,123 +198,48 @@ export function LandingPage() {
             aria-hidden="true"
           />
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24">
-            <div className="grid lg:grid-cols-12 gap-12 items-center">
-              {/* Left Copy */}
-              <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EBF9EE] border border-[#BBF7D0] text-[#15803D] text-xs font-semibold">
-                  <Mic className="w-3.5 h-3.5" />
-                  Turn Podcasts Into Views.
-                </div>
-
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-[#111827] leading-[1.07]">
-                  Turn Your Podcast Into a{' '}
-                  <span className="text-[#15803D]">Content Distribution</span>{' '}
-                  Engine.
-                </h1>
-
-                <p className="text-base sm:text-lg text-[#4B5563] max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                  Podvanta connects podcasters with a network of clippers who transform long-form
-                  content into short-form videos and distribute them across YouTube Shorts,
-                  Instagram Reels and TikTok.
-                </p>
-
-                <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
-                  <Link to="/for-podcasters#campaign-form" className="w-full sm:w-auto">
-                    <Button size="lg" className="w-full sm:w-auto rounded-full px-8 py-3.5 text-base">
-                      Start a Campaign
-                      <ArrowRight className="w-4 h-4" />
-                    </Button>
-                  </Link>
-                  <Link to="/for-clippers#apply-form" className="w-full sm:w-auto">
-                    <Button variant="outline" size="lg" className="w-full sm:w-auto rounded-full px-7 py-3.5 text-base">
-                      Become a Clipper
-                    </Button>
-                  </Link>
-                </div>
-
-                <div className="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-[#4B5563]">
-                  <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#15803D]" /> YouTube Shorts, Reels & TikTok
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#15803D]" /> $1 CPM on qualified views
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#15803D]" /> Transparent 35% management fee
-                  </span>
-                </div>
+            <div className="max-w-4xl mx-auto space-y-6 text-center">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EBF9EE] border border-[#BBF7D0] text-[#15803D] text-xs font-semibold">
+                <Mic className="w-3.5 h-3.5" />
+                Turn Podcasts Into Views.
               </div>
 
-              {/* Right Campaign Concept Visual */}
-              <div className="lg:col-span-5">
-                <div className="rounded-3xl bg-[#F7FAF8] border border-[#DCE8DF] p-5 sm:p-6 shadow-[0_24px_60px_-20px_rgba(21,128,61,0.16)] space-y-4">
-                  {/* Source Episode Card */}
-                  <div className="rounded-2xl bg-white border border-[#E5EDE7] p-4 flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-[#15803D] text-white flex items-center justify-center shrink-0">
-                      <Mic className="w-5 h-5" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#15803D]">
-                        Long-Form Source
-                      </p>
-                      <p className="font-display font-bold text-sm text-[#111827] truncate">
-                        Full Podcast Episode
-                      </p>
-                      <p className="text-xs text-[#6B7280]">Reviewed & briefed for clippers</p>
-                    </div>
-                  </div>
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-[#111827] leading-[1.07]">
+                Turn Your Podcast Into a{' '}
+                <span className="text-[#15803D]">Content Distribution</span>{' '}
+                Engine.
+              </h1>
 
-                  {/* Connector */}
-                  <div className="flex items-center justify-center gap-2 text-xs font-semibold text-[#15803D]">
-                    <span className="h-px flex-1 bg-[#CBEAD0]" />
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DCFCE7]">
-                      <Scissors className="w-3.5 h-3.5" />
-                      Clipper Network Distribution
-                    </span>
-                    <span className="h-px flex-1 bg-[#CBEAD0]" />
-                  </div>
+              <p className="text-base sm:text-lg text-[#4B5563] max-w-2xl mx-auto leading-relaxed">
+                Podvanta connects podcasters with a network of clippers who transform long-form
+                content into short-form videos and distribute them across YouTube Shorts,
+                Instagram Reels and TikTok.
+              </p>
 
-                  {/* Short-form video cards */}
-                  <div className="grid grid-cols-3 gap-3">
-                    {[
-                      { label: 'YouTube Shorts', sub: 'Vertical clip' },
-                      { label: 'Instagram Reels', sub: 'Vertical clip' },
-                      { label: 'TikTok', sub: 'Vertical clip' },
-                    ].map((plat) => (
-                      <div
-                        key={plat.label}
-                        className="rounded-2xl bg-white border border-[#E5EDE7] p-3 flex flex-col justify-between aspect-[3/4]"
-                      >
-                        <div className="w-7 h-7 rounded-full bg-[#EBF9EE] text-[#15803D] flex items-center justify-center">
-                          <Play className="w-3.5 h-3.5 fill-current" />
-                        </div>
-                        <div className="space-y-1.5">
-                          <div className="h-1.5 w-3/4 rounded-full bg-[#DCFCE7]" />
-                          <div className="h-1.5 w-1/2 rounded-full bg-[#E5EDE7]" />
-                          <p className="text-[11px] font-bold text-[#111827] leading-tight pt-1">
-                            {plat.label}
-                          </p>
-                          <p className="text-[10px] text-[#6B7280]">{plat.sub}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
+                <Link to="/for-podcasters#campaign-form" className="w-full sm:w-auto">
+                  <Button size="lg" className="w-full sm:w-auto rounded-full px-8 py-3.5 text-base">
+                    Start a Campaign
+                    <ArrowRight className="w-4 h-4" />
+                  </Button>
+                </Link>
+                <Link to="/for-clippers#apply-form" className="w-full sm:w-auto">
+                  <Button variant="outline" size="lg" className="w-full sm:w-auto rounded-full px-7 py-3.5 text-base">
+                    Become a Clipper
+                  </Button>
+                </Link>
+              </div>
 
-                  {/* Campaign concept footer */}
-                  <div className="rounded-2xl bg-[#14532D] text-white p-4 flex items-center justify-between gap-4">
-                    <div>
-                      <p className="text-[11px] text-green-200 font-medium">
-                        Illustrative Model (Example)
-                      </p>
-                      <p className="font-display text-sm font-bold">
-                        $400 payout pool · $1 CPM cap
-                      </p>
-                    </div>
-                    <span className="text-xs font-semibold bg-white/15 px-3 py-1 rounded-full shrink-0">
-                      QC Verified
-                    </span>
-                  </div>
-                </div>
+              <div className="pt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-[#4B5563]">
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#15803D]" /> YouTube Shorts, Reels & TikTok
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#15803D]" /> $1 CPM on qualified views
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#15803D]" /> Transparent 35% management fee
+                </span>
               </div>
             </div>
           </div>

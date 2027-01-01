@@ -19,11 +19,11 @@ export function Footer() {
               podcasters across YouTube Shorts, Instagram Reels, and TikTok.
             </p>
             <a
-              href="mailto:help@podvanta.xyz"
+              href="mailto:surjasarkar304@gmail.com"
               className="inline-flex items-center gap-2 text-sm font-medium text-[#15803D] hover:underline pt-1"
             >
               <Mail className="w-4 h-4" />
-              help@podvanta.xyz
+              surjasarkar304@gmail.com
             </a>
           </div>
 

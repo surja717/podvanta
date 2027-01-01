@@ -11,7 +11,7 @@ export function ContactPage() {
   usePageSeo({
     title: 'Contact — Podvanta Clipping Campaign Agency',
     description:
-      'Contact the Podvanta team at help@podvanta.xyz or send a message about podcast clipping campaigns, clipper applications, or general inquiries.',
+      'Contact the Podvanta team at surjasarkar304@gmail.com or send a message about podcast clipping campaigns, clipper applications, or general inquiries.',
     path: '/contact',
   })
 
@@ -57,7 +57,7 @@ export function ContactPage() {
 
     if (dbErr) {
       setError(
-        'We could not send your message right now. Please try again or email us directly at help@podvanta.xyz.'
+        'We could not send your message right now. Please try again or email us directly at surjasarkar304@gmail.com.'
       )
       return
     }
@@ -97,10 +97,10 @@ export function ContactPage() {
                   Email Support
                 </p>
                 <a
-                  href="mailto:help@podvanta.xyz"
+                  href="mailto:surjasarkar304@gmail.com"
                   className="text-base font-bold text-[#111827] hover:text-[#15803D] transition-colors"
                 >
-                  help@podvanta.xyz
+                  surjasarkar304@gmail.com
                 </a>
               </div>
             </div>

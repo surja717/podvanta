@@ -93,7 +93,7 @@ export function ForClippersPage() {
 
     if (dbErr) {
       setError(
-        'We could not submit your application right now. Please try again or email help@podvanta.xyz.'
+        'We could not submit your application right now. Please try again or email surjasarkar304@gmail.com.'
       )
       return
     }
