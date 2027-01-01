@@ -25,7 +25,7 @@ export function PricingPage() {
     path: '/pricing',
   })
 
-  const [budget, setBudget] = useState<number>(400)
+  const [budget, setBudget] = useState<number>(100)
   const managementFee = Math.round(budget * MANAGEMENT_FEE_RATE * 100) / 100
   const totalCost = Math.round((budget + managementFee) * 100) / 100
   const maxQualifiedViews = Math.floor((budget / CPM_RATE) * 1000)
@@ -53,7 +53,8 @@ export function PricingPage() {
             </h1>
             <p className="mt-5 text-base sm:text-lg text-[#4B5563] leading-relaxed max-w-2xl mx-auto">
               Every Podvanta campaign separates your clipper payout budget from our agency
-              management fee—so you always know exactly where every dollar goes.
+              management fee—so you always know exactly where every dollar goes. Campaigns start at{' '}
+              <strong className="text-[#111827]">$100</strong> (+ $35 separate management fee).
             </p>
           </div>
         </section>
@@ -181,7 +182,7 @@ export function PricingPage() {
                 <input
                   id="budget-range"
                   type="range"
-                  min={200}
+                  min={100}
                   max={5000}
                   step={50}
                   value={budget}
@@ -189,14 +190,14 @@ export function PricingPage() {
                   className="w-full accent-[#86EFAC] cursor-pointer"
                 />
                 <div className="flex justify-between text-[11px] text-[#BBF7D0] mt-1">
-                  <span>$200</span>
+                  <span>$100</span>
                   <span>$1,000</span>
                   <span>$2,500</span>
                   <span>$5,000</span>
                 </div>
 
                 <div className="mt-5 flex flex-wrap gap-2">
-                  {[250, 400, 750, 1000, 2000].map((preset) => (
+                  {[100, 250, 400, 750, 1000, 2000].map((preset) => (
                     <button
                       key={preset}
                       type="button"

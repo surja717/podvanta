@@ -27,7 +27,7 @@ export function ForPodcastersPage() {
   const [podcastName, setPodcastName] = useState('')
   const [podcastUrl, setPodcastUrl] = useState('')
   const [monthlyEpisodes, setMonthlyEpisodes] = useState('4 episodes / month')
-  const [campaignBudget, setCampaignBudget] = useState('$400')
+  const [campaignBudget, setCampaignBudget] = useState('$100')
   const [message, setMessage] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -261,6 +261,7 @@ export function ForPodcastersPage() {
                         onChange={(e) => setCampaignBudget(e.target.value)}
                         className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCE8DF] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
                       >
+                        <option value="$100">$100 (+ $35 mgmt fee)</option>
                         <option value="$200">$200 (+ $70 mgmt fee)</option>
                         <option value="$400">$400 (+ $140 mgmt fee)</option>
                         <option value="$750">$750 (+ $262.50 mgmt fee)</option>
