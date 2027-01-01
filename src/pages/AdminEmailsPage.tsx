@@ -27,13 +27,17 @@ export function AdminEmailsPage() {
   const [forbidden, setForbidden] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  const [mode, setMode] = useState<'marketing' | 'service'>('marketing')
   const [search, setSearch] = useState('')
   const [selectedIds, setSelectedIds] = useState<string[]>([])
+  const [serviceRecipientId, setServiceRecipientId] = useState<string>('')
+  const [servicePurpose, setServicePurpose] = useState<'account' | 'booking' | 'support' | 'service'>('service')
   const [subject, setSubject] = useState('')
-  const [messageHtml, setMessageHtml] = useState('<p>Hi there,</p>\n<p>We have an exciting update on Podvanta!</p>')
+  const [messageHtml, setMessageHtml] = useState('<p>Hi there,</p>\n<p>We have an important update regarding your Podvanta account.</p>')
   const [confirming, setConfirming] = useState(false)
   const [sending, setSending] = useState(false)
   const [result, setResult] = useState<CampaignResult | null>(null)
+  const [serviceSuccess, setServiceSuccess] = useState<string | null>(null)
 
   useEffect(() => {
     let active = true
@@ -82,6 +86,10 @@ export function AdminEmailsPage() {
   }, [users, search])
 
   const toggleUser = (u: AdminUserRow) => {
+    if (mode === 'service') {
+      setServiceRecipientId(u.id)
+      return
+    }
     if (!u.marketing_opt_in || u.marketing_unsubscribed_at) return
     setSelectedIds((prev) =>
       prev.includes(u.id) ? prev.filter((id) => id !== u.id) : [...prev, u.id]
@@ -89,10 +97,34 @@ export function AdminEmailsPage() {
   }
 
   const handleSendCampaign = async () => {
-    if (sending || selectedIds.length === 0 || !subject.trim() || !messageHtml.trim()) return
+    if (sending || !subject.trim() || !messageHtml.trim()) return
+    if (mode === 'marketing' && selectedIds.length === 0) return
+    if (mode === 'service' && !serviceRecipientId) return
+
     setSending(true)
     setError(null)
     setResult(null)
+    setServiceSuccess(null)
+
+    if (mode === 'service') {
+      const { data, error: fnErr } = await supabase.functions.invoke('send-bulk-email', {
+        body: {
+          action: 'send_service_email',
+          recipient_user_id: serviceRecipientId,
+          purpose: servicePurpose,
+          subject: subject.trim(),
+          message_html: messageHtml.trim(),
+        },
+      })
+      setSending(false)
+      setConfirming(false)
+      if (fnErr || data?.error) {
+        setError(fnErr?.message || data?.error || 'Failed to send service email.')
+        return
+      }
+      setServiceSuccess(`Service email (${servicePurpose}) sent to ${data.recipient_email}.`)
+      return
+    }
 
     const { data, error: fnErr } = await supabase.functions.invoke('send-bulk-email', {
       body: {
@@ -117,13 +149,41 @@ export function AdminEmailsPage() {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111827]">
-            Admin Email Campaigns
-          </h1>
-          <p className="text-sm text-[#4B5563] mt-1">
-            Send announcements to opted-in Podvanta users.
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111827]">
+              Admin Email Center
+            </h1>
+            <p className="text-sm text-[#4B5563] mt-1">
+              Send opted-in marketing campaigns or individual service emails.
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <Button
+              type="button"
+              size="sm"
+              variant={mode === 'marketing' ? 'primary' : 'outline'}
+              onClick={() => {
+                setMode('marketing')
+                setConfirming(false)
+                setError(null)
+              }}
+            >
+              Marketing Campaign
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant={mode === 'service' ? 'primary' : 'outline'}
+              onClick={() => {
+                setMode('service')
+                setConfirming(false)
+                setError(null)
+              }}
+            >
+              Individual Service Email
+            </Button>
+          </div>
         </div>
 
         {loading ? (
@@ -157,12 +217,21 @@ export function AdminEmailsPage() {
               </div>
             )}
 
+            {serviceSuccess && (
+              <div className="p-4 rounded-xl bg-[#DCFCE7] border border-[#BBF7D0] text-sm text-[#15803D] flex items-center gap-2.5">
+                <CheckCircle2 className="w-5 h-5 shrink-0" />
+                <span>{serviceSuccess}</span>
+              </div>
+            )}
+
             <div className="grid lg:grid-cols-12 gap-6 items-start">
               {/* Recipient Selector */}
               <Card className="lg:col-span-5 p-5 space-y-4">
                 <div className="flex items-center justify-between">
                   <h2 className="font-display text-base font-bold text-[#111827]">
-                    Recipients ({selectedIds.length} selected)
+                    {mode === 'service'
+                      ? 'Select 1 User (Service Email)'
+                      : `Recipients (${selectedIds.length} selected)`}
                   </h2>
                 </div>
 
@@ -179,8 +248,14 @@ export function AdminEmailsPage() {
 
                 <div className="max-h-80 overflow-y-auto divide-y divide-[#E2EFE6]">
                   {filteredUsers.map((u) => {
-                    const eligible = u.marketing_opt_in && !u.marketing_unsubscribed_at
-                    const checked = selectedIds.includes(u.id)
+                    const eligible =
+                      mode === 'service'
+                        ? true
+                        : u.marketing_opt_in && !u.marketing_unsubscribed_at
+                    const checked =
+                      mode === 'service'
+                        ? serviceRecipientId === u.id
+                        : selectedIds.includes(u.id)
                     return (
                       <label
                         key={u.id}
@@ -190,7 +265,8 @@ export function AdminEmailsPage() {
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <input
-                            type="checkbox"
+                            type={mode === 'service' ? 'radio' : 'checkbox'}
+                            name={mode === 'service' ? 'service_recipient' : undefined}
                             disabled={!eligible}
                             checked={checked}
                             onChange={() => toggleUser(u)}
@@ -216,8 +292,32 @@ export function AdminEmailsPage() {
               <Card className="lg:col-span-7 p-5 space-y-4">
                 <div className="flex items-center gap-2">
                   <Mail className="w-4 h-4 text-[#15803D]" />
-                  <h2 className="font-display text-base font-bold text-[#111827]">Compose Email</h2>
+                  <h2 className="font-display text-base font-bold text-[#111827]">
+                    {mode === 'service' ? 'Compose Service Email' : 'Compose Marketing Email'}
+                  </h2>
                 </div>
+
+                {mode === 'service' && (
+                  <div>
+                    <label className="block text-xs font-medium text-[#4B5563] mb-1">
+                      Service Purpose (No promotional content)
+                    </label>
+                    <select
+                      value={servicePurpose}
+                      onChange={(e) =>
+                        setServicePurpose(
+                          e.target.value as 'account' | 'booking' | 'support' | 'service'
+                        )
+                      }
+                      className="w-full px-3.5 py-2 rounded-xl border border-[#E2EFE6] text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
+                    >
+                      <option value="account">Account Notice</option>
+                      <option value="booking">Booking Support</option>
+                      <option value="support">Customer Support</option>
+                      <option value="service">Service Update</option>
+                    </select>
+                  </div>
+                )}
 
                 <div>
                   <label className="block text-xs font-medium text-[#4B5563] mb-1">Subject</label>
@@ -252,16 +352,24 @@ export function AdminEmailsPage() {
 
                 {!confirming ? (
                   <Button
-                    disabled={selectedIds.length === 0 || !subject.trim() || !messageHtml.trim()}
+                    disabled={
+                      (mode === 'marketing' ? selectedIds.length === 0 : !serviceRecipientId) ||
+                      !subject.trim() ||
+                      !messageHtml.trim()
+                    }
                     onClick={() => setConfirming(true)}
                   >
                     <Send className="w-4 h-4" />
-                    Review & Send ({selectedIds.length})
+                    {mode === 'service'
+                      ? 'Review & Send Service Email'
+                      : `Review & Send (${selectedIds.length})`}
                   </Button>
                 ) : (
                   <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-3">
                     <p className="text-sm font-semibold text-amber-900">
-                      Confirm sending "{subject}" to {selectedIds.length} opted-in recipient(s)?
+                      {mode === 'service'
+                        ? `Confirm sending "${subject}" (${servicePurpose}) to the selected user?`
+                        : `Confirm sending "${subject}" to ${selectedIds.length} opted-in recipient(s)?`}
                     </p>
                     <div className="flex gap-2">
                       <Button disabled={sending} onClick={handleSendCampaign}>

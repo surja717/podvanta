@@ -199,6 +199,106 @@ Deno.serve(async (req: Request) => {
     })
   }
 
+  if (action === 'send_service_email') {
+    const recipientUserId = typeof body.recipient_user_id === 'string' ? body.recipient_user_id.trim() : ''
+    const purpose = typeof body.purpose === 'string' ? body.purpose.trim() : ''
+    const subj = typeof body.subject === 'string' ? body.subject.trim() : ''
+    const msgHtml = typeof body.message_html === 'string' ? body.message_html.trim() : ''
+
+    if (!recipientUserId || !['account', 'booking', 'support', 'service'].includes(purpose) || !subj || !msgHtml) {
+      return new Response(JSON.stringify({ error: 'Valid recipient, service purpose, subject, and message are required.' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
+    const { data: targetUser, error: targetErr } = await supabaseAdmin.auth.admin.getUserById(recipientUserId)
+    const targetEmail = targetUser?.user?.email
+    if (targetErr || !targetEmail) {
+      return new Response(JSON.stringify({ error: 'Recipient user not found.' }), {
+        status: 404,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
+    const html = `<!doctype html>
+<html>
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /></head>
+<body style="margin:0;padding:0;background-color:#F6FBF7;font-family:Inter,system-ui,-apple-system,sans-serif;color:#111827;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:32px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#FFFFFF;border:1px solid #E2EFE6;border-radius:16px;padding:32px;">
+          <tr>
+            <td style="padding-bottom:20px;border-bottom:1px solid #E2EFE6;">
+              <span style="font-size:20px;font-weight:800;color:#15803D;">Podvanta</span>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding-top:24px;">
+              <h1 style="margin:0 0 12px;font-size:22px;line-height:1.3;color:#111827;">${escapeHtml(subj)}</h1>
+              <div style="font-size:15px;line-height:1.6;color:#4B5563;">${msgHtml}</div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding-top:28px;border-top:1px solid #E2EFE6;margin-top:28px;font-size:12px;color:#6B7280;">
+              Podvanta Service Notification · <a href="${APP_URL}" style="color:#15803D;text-decoration:none;">podvanta.xyz</a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`
+
+    try {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ from: SENDER, to: [targetEmail], subject: subj, html }),
+      })
+      if (!res.ok) {
+        const errText = await res.text()
+        throw new Error(errText)
+      }
+      const resJson = await res.json()
+
+      await supabaseAdmin.from('service_email_logs').insert({
+        sent_by: user.id,
+        recipient_user_id: recipientUserId,
+        recipient_email: targetEmail,
+        purpose,
+        subject: subj,
+        resend_id: resJson.id ?? null,
+        status: 'sent',
+      })
+
+      return new Response(JSON.stringify({ ok: true, resend_id: resJson.id ?? null, recipient_email: targetEmail }), {
+        status: 200,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    } catch (err) {
+      await supabaseAdmin.from('service_email_logs').insert({
+        sent_by: user.id,
+        recipient_user_id: recipientUserId,
+        recipient_email: targetEmail,
+        purpose,
+        subject: subj,
+        status: 'failed',
+        error_message: err instanceof Error ? err.message : 'Send failed',
+      })
+
+      return new Response(JSON.stringify({ error: err instanceof Error ? err.message : 'Failed to send service email' }), {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+  }
+
   const subject = typeof body.subject === 'string' ? body.subject.trim() : ''
   const messageHtml = typeof body.message_html === 'string' ? body.message_html.trim() : ''
   const selectedUserIds = Array.isArray(body.user_ids) ? (body.user_ids as string[]) : null

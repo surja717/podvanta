@@ -1,6 +1,12 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { LandingPage } from './pages/LandingPage'
+import { ForPodcastersPage } from './pages/ForPodcastersPage'
+import { ForClippersPage } from './pages/ForClippersPage'
+import { HowItWorksPage } from './pages/HowItWorksPage'
+import { PricingPage } from './pages/PricingPage'
+import { AboutPage } from './pages/AboutPage'
+import { ContactPage } from './pages/ContactPage'
 import { AuthPage } from './pages/AuthPage'
 import { AuthCallbackPage } from './pages/AuthCallbackPage'
 import { DashboardPage } from './pages/DashboardPage'
@@ -37,9 +43,14 @@ export function App() {
         <ScrollToHash />
         <Routes>
           <Route path="/" element={<LandingPage />} />
+          <Route path="/for-podcasters" element={<ForPodcastersPage />} />
+          <Route path="/for-clippers" element={<ForClippersPage />} />
+          <Route path="/how-it-works" element={<HowItWorksPage />} />
+          <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogPage />} />
-          <Route path="/pricing" element={<Navigate to="/auth/signup" replace />} />
 
           {/* Auth */}
           <Route path="/auth/signin" element={<AuthPage mode="signin" />} />

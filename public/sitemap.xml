@@ -6,158 +6,33 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.podvanta.xyz/blog</loc>
+    <loc>https://www.podvanta.xyz/for-podcasters</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.podvanta.xyz/blog/free-calendly-alternative</loc>
+    <loc>https://www.podvanta.xyz/for-clippers</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.podvanta.xyz/how-it-works</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.podvanta.xyz/blog/how-to-create-a-booking-page</loc>
+    <loc>https://www.podvanta.xyz/pricing</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.podvanta.xyz/blog/podcast-guest-booking-guide</loc>
+    <loc>https://www.podvanta.xyz/about</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.podvanta.xyz/blog/scheduling-page-for-freelancers-consultants</loc>
+    <loc>https://www.podvanta.xyz/contact</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/online-booking-page-for-coaches-tutors</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/free-appointment-scheduling-software</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/how-to-share-availability-link</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/calendly-vs-podvanta-free</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/client-onboarding-booking-form</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/timezone-scheduling-tool-remote-teams</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/free-online-booking-system-no-credit-card</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/savvycal-calcom-calendly-free-alternative</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/how-to-avoid-double-booking-appointments</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/booking-link-for-instagram-youtube-bio</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/best-podcast-interview-scheduling-workflow</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/free-meeting-scheduler-no-signup-for-guests</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/free-doodle-tidycal-alternative</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/youtube-creator-collaboration-booking-page</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/free-consultation-booking-page-lawyers-advisors</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/mobile-friendly-booking-page-setup</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/meeting-scheduling-tool-free</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/online-meeting-scheduling-tool</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/free-appointment-booking-app</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/calendar-appointment-scheduling</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/meeting-scheduling-app</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/best-meeting-scheduling-tool-free</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/google-calendar-appointment-scheduling-alternative</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/blog/calendar-scheduling-tool</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/auth/signup</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.podvanta.xyz/auth/signin</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.7</priority>
   </url>
 </urlset>
